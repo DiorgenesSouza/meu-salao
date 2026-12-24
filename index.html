@@ -3,12 +3,11 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <link rel="manifest" href="manifest.json">
-<meta name="theme-color" content="#c0567d">
-<meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="default">
-<meta name="apple-mobile-web-app-title" content="Meu Salão">
-<link rel="apple-touch-icon" href="icon-192.png">
+  <meta name="theme-color" content="#c0567d" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-title" content="Meu Salão" />
+  <link rel="manifest" href="manifest.json" />
+  <link rel="apple-touch-icon" href="icon-192.png" />
   <title>Meu Salão</title>
   <style>
     :root {
@@ -22,7 +21,9 @@
       --danger: #d94343;
     }
 
-    * {
+    *,
+    *::before,
+    *::after {
       box-sizing: border-box;
       font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
     }
@@ -241,6 +242,126 @@
       padding: 20px 0;
       font-size: 0.95rem;
     }
+
+    .actions-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .btn-outline {
+      padding: 12px;
+      border-radius: 12px;
+      border: 1.5px solid var(--primary);
+      background: #fff;
+      color: var(--primary-dark);
+      font-size: 0.95rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .btn-secondary {
+      padding: 12px;
+      border-radius: 12px;
+      border: none;
+      background: var(--primary);
+      color: #fff;
+      font-size: 0.95rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .btn-pdf {
+      grid-column: 1 / -1;
+      padding: 12px;
+      border-radius: 12px;
+      border: 1.5px solid var(--primary-dark);
+      background: #fdf3f7;
+      color: var(--primary-dark);
+      font-size: 0.95rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    #relatorio-pdf {
+      display: none;
+    }
+
+    @media print {
+      @page {
+        size: A4 portrait;
+        margin: 14mm;
+      }
+
+      body {
+        background: #fff !important;
+        padding: 0 !important;
+      }
+
+      body > *:not(#relatorio-pdf) {
+        display: none !important;
+      }
+
+      #relatorio-pdf {
+        display: block !important;
+        color: #221b1e;
+      }
+
+      .pdf-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: baseline;
+        border-bottom: 2px solid #c0567d;
+        padding-bottom: 8px;
+        margin-bottom: 14px;
+      }
+
+      .pdf-header h1 {
+        margin: 0;
+        font-size: 20pt;
+        color: #9e4163;
+      }
+
+      .pdf-header p {
+        margin: 0;
+        font-size: 11pt;
+        color: #555;
+      }
+
+      .pdf-tabela {
+        width: 100%;
+        border-collapse: collapse;
+        font-size: 10.5pt;
+      }
+
+      .pdf-tabela th,
+      .pdf-tabela td {
+        border-bottom: 1px solid #e6dce1;
+        padding: 8px 6px;
+        text-align: left;
+        vertical-align: top;
+      }
+
+      .pdf-tabela th {
+        background: #faf2f5;
+        font-weight: 700;
+        color: #4d2c38;
+      }
+
+      .pdf-col-valor {
+        text-align: right !important;
+        white-space: nowrap;
+      }
+
+      .pdf-total {
+        margin-top: 14px;
+        padding-top: 10px;
+        border-top: 2px solid #221b1e;
+        display: flex;
+        justify-content: space-between;
+        font-size: 13pt;
+      }
+    }
   </style>
 </head>
 <body>
@@ -264,7 +385,6 @@
         <input type="date" id="dataFiltro" />
       </div>
     </div>
-    
 
     <!-- Novo Atendimento -->
     <div class="card">
@@ -301,16 +421,39 @@
       </div>
       <div id="lista"></div>
     </div>
-  </div>
-  <div style="display: flex; gap: 10px; justify-content: center; margin: 25px 15px; flex-wrap: wrap;">
-      <button type="button" onclick="exportarBackup()" style="padding: 12px 18px; border-radius: 10px; border: 2px solid #c0567d; background: #fff; color: #c0567d; font-weight: bold; font-size: 14px; cursor: pointer; flex: 1; min-width: 140px;">
-        📤 Exportar Backup
-      </button>
-      <label style="padding: 12px 18px; border-radius: 10px; border: 2px solid #c0567d; background: #c0567d; color: #fff; font-weight: bold; font-size: 14px; cursor: pointer; flex: 1; min-width: 140px; text-align: center;">
-        📥 Importar Backup
-        <input type="file" accept=".json" onchange="importarBackup(event)" style="display: none;">
-      </label>
+
+    <!-- Backup e PDF -->
+    <div class="card actions-grid">
+      <button type="button" class="btn-outline" id="btnExportar">Exportar Backup</button>
+      <button type="button" class="btn-secondary" id="btnImportar">Importar Backup</button>
+      <button type="button" class="btn-pdf" id="btnExportarPDF">Exportar PDF</button>
+      <input type="file" id="inputImportar" accept=".json,application/json" hidden />
     </div>
+  </div>
+
+  <!-- Relatório exclusivo para impressão / PDF -->
+  <section id="relatorio-pdf" aria-hidden="true">
+    <div class="pdf-header">
+      <h1>Meu Salão</h1>
+      <p id="pdfData"></p>
+    </div>
+
+    <table class="pdf-tabela">
+      <thead>
+        <tr>
+          <th>Cliente</th>
+          <th>Serviços</th>
+          <th class="pdf-col-valor">Valor</th>
+        </tr>
+      </thead>
+      <tbody id="pdfLinhas"></tbody>
+    </table>
+
+    <div class="pdf-total">
+      <span>Total do dia</span>
+      <strong id="pdfTotalValor">R$ 0,00</strong>
+    </div>
+  </section>
 
   <script>
     const STORAGE_KEY = "meu_salao_atendimentos_v1";
@@ -323,6 +466,11 @@
     const totalDiaEl = document.getElementById("totalDia");
     const qtdEl = document.getElementById("qtdAtendimentos");
     const chips = document.querySelectorAll(".chip");
+
+    const btnExportarEl = document.getElementById("btnExportar");
+    const btnImportarEl = document.getElementById("btnImportar");
+    const btnExportarPDFEl = document.getElementById("btnExportarPDF");
+    const inputImportarEl = document.getElementById("inputImportar");
 
     let servicosSelecionados = ["Pé"];
 
@@ -338,6 +486,14 @@
       if (!iso) return "";
       const [ano, mes, dia] = iso.split("-");
       return `${dia}/${mes}/${ano}`;
+    }
+
+    function escaparHTML(texto) {
+      return String(texto)
+        .replaceAll("&", "&amp;")
+        .replaceAll("<", "&lt;")
+        .replaceAll(">", "&gt;")
+        .replaceAll('"', "&quot;");
     }
 
     function parseValorBR(texto) {
@@ -378,12 +534,15 @@
       localStorage.setItem(STORAGE_KEY, JSON.stringify(dados));
     }
 
+    function obterAtendimentosDaData(dataISO) {
+      return carregarAtendimentos().filter(item => item.data === dataISO);
+    }
+
     function renderizar() {
       const dataSelecionada = dataFiltroEl.value;
-      const todos = carregarAtendimentos();
-      const doDia = todos.filter(item => item.data === dataSelecionada);
+      const doDia = obterAtendimentosDaData(dataSelecionada);
 
-      const total = doDia.reduce((acc, item) => acc + Number(item.valor), 0);
+      const total = doDia.reduce((acc, item) => acc + (Number(item.valor) || 0), 0);
       totalDiaEl.textContent = formatarMoeda(total);
       qtdEl.textContent = `${doDia.length} ${doDia.length === 1 ? "atendimento" : "atendimentos"}`;
 
@@ -395,11 +554,11 @@
       listaEl.innerHTML = doDia.map(item => `
         <div class="item">
           <div class="item-info">
-            <strong>${item.cliente}</strong>
-            <span>${item.servico} · ${formatarDataBR(item.data)}</span>
+            <strong>${escaparHTML(item.cliente)}</strong>
+            <span>${escaparHTML(item.servico)} · ${formatarDataBR(item.data)}</span>
           </div>
           <div class="item-right">
-            <span class="item-price">${formatarMoeda(Number(item.valor))}</span>
+            <span class="item-price">${formatarMoeda(Number(item.valor) || 0)}</span>
             <button class="btn-delete" onclick="excluir(${item.id})">Excluir</button>
           </div>
         </div>
@@ -410,6 +569,76 @@
       const todos = carregarAtendimentos().filter(item => item.id !== id);
       salvarAtendimentos(todos);
       renderizar();
+    }
+
+    function exportarBackup() {
+      const dados = carregarAtendimentos();
+      const blob = new Blob([JSON.stringify(dados)], { type: "application/json" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = `meu-salao-backup-${hojeISO().split("-").reverse().join("-")}.json`;
+      a.click();
+      URL.revokeObjectURL(url);
+    }
+
+    function importarBackup(arquivo) {
+      if (!arquivo) return;
+      const leitor = new FileReader();
+      leitor.onload = () => {
+        try {
+          const parsed = JSON.parse(leitor.result);
+          if (!Array.isArray(parsed)) {
+            alert("Arquivo de backup inválido.");
+            return;
+          }
+          if (!confirm("Deseja mesmo restaurar este backup? Os dados atuais serão substituídos.")) {
+            return;
+          }
+          salvarAtendimentos(parsed);
+          alert("Backup restaurado com sucesso!");
+          renderizar();
+        } catch {
+          alert("Não foi possível ler o arquivo JSON.");
+        }
+      };
+      leitor.readAsText(arquivo);
+    }
+
+    function exportarPDF() {
+      const dataISO = dataFiltroEl.value || hojeISO();
+      const doDia = obterAtendimentosDaData(dataISO);
+
+      const pdfDataEl = document.getElementById("pdfData");
+      const pdfLinhasEl = document.getElementById("pdfLinhas");
+      const pdfTotalValorEl = document.getElementById("pdfTotalValor");
+
+      pdfDataEl.textContent = `Data: ${formatarDataBR(dataISO)}`;
+
+      let total = 0;
+
+      if (doDia.length === 0) {
+        pdfLinhasEl.innerHTML = `<tr><td colspan="3">Nenhum atendimento nessa data.</td></tr>`;
+      } else {
+        pdfLinhasEl.innerHTML = doDia.map(item => {
+          const valorNum = Number(item.valor) || 0;
+          total += valorNum;
+          const servicosTexto = Array.isArray(item.servicos)
+            ? item.servicos.join(", ")
+            : (item.servico || "");
+
+          return `
+            <tr>
+              <td>${escaparHTML(item.cliente || "")}</td>
+              <td>${escaparHTML(servicosTexto)}</td>
+              <td class="pdf-col-valor">${formatarMoeda(valorNum)}</td>
+            </tr>
+          `;
+        }).join("");
+      }
+
+      pdfTotalValorEl.textContent = formatarMoeda(total);
+      window.print();
     }
 
     chips.forEach(chip => {
@@ -471,41 +700,18 @@
       renderizar();
     });
 
+    btnExportarEl.addEventListener("click", exportarBackup);
+    btnImportarEl.addEventListener("click", () => inputImportarEl.click());
+    inputImportarEl.addEventListener("change", (e) => {
+      importarBackup(e.target.files[0]);
+      e.target.value = "";
+    });
+    btnExportarPDFEl.addEventListener("click", exportarPDF);
+
     dataFiltroEl.addEventListener("change", renderizar);
 
     dataFiltroEl.value = hojeISO();
     renderizar();
-    function exportarBackup() {
-  const dados = localStorage.getItem(STORAGE_KEY) || "[]";
-  const blob = new Blob([dados], { type: "application/json" });
-  const url = URL.createObjectURL(blob);
-  const a = document.createElement("a");
-  const hoje = new Date().toLocaleDateString("pt-BR").replace(/\//g, "-");
-  a.href = url;
-  a.download = `meu-salao-backup-${hoje}.json`;
-  a.click();
-  URL.revokeObjectURL(url);
-}
-
-function importarBackup(event) {
-  const file = event.target.files[0];
-  if (!file) return;
-  const reader = new FileReader();
-  reader.onload = function(e) {
-    try {
-      const parsed = JSON.parse(e.target.result);
-      if (!Array.isArray(parsed)) throw new Error("Formato inválido");
-      if (confirm("Deseja mesmo restaurar este backup? Os dados atuais serão substituídos.")) {
-        localStorage.setItem(STORAGE_KEY, JSON.stringify(parsed));
-        alert("Backup restaurado com sucesso!");
-        location.reload();
-      }
-    } catch (err) {
-      alert("Erro ao importar: verifique se o arquivo é um backup válido do Meu Salão.");
-    }
-  };
-  reader.readAsText(file);
-}
   </script>
 </body>
 </html>
