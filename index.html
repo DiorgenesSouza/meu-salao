@@ -3,6 +3,12 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#c0567d">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Meu Salão">
+<link rel="apple-touch-icon" href="icon-192.png">
   <title>Meu Salão</title>
   <style>
     :root {
@@ -258,6 +264,7 @@
         <input type="date" id="dataFiltro" />
       </div>
     </div>
+    
 
     <!-- Novo Atendimento -->
     <div class="card">
@@ -295,6 +302,15 @@
       <div id="lista"></div>
     </div>
   </div>
+  <div style="display: flex; gap: 10px; justify-content: center; margin: 25px 15px; flex-wrap: wrap;">
+      <button type="button" onclick="exportarBackup()" style="padding: 12px 18px; border-radius: 10px; border: 2px solid #c0567d; background: #fff; color: #c0567d; font-weight: bold; font-size: 14px; cursor: pointer; flex: 1; min-width: 140px;">
+        📤 Exportar Backup
+      </button>
+      <label style="padding: 12px 18px; border-radius: 10px; border: 2px solid #c0567d; background: #c0567d; color: #fff; font-weight: bold; font-size: 14px; cursor: pointer; flex: 1; min-width: 140px; text-align: center;">
+        📥 Importar Backup
+        <input type="file" accept=".json" onchange="importarBackup(event)" style="display: none;">
+      </label>
+    </div>
 
   <script>
     const STORAGE_KEY = "meu_salao_atendimentos_v1";
@@ -459,6 +475,37 @@
 
     dataFiltroEl.value = hojeISO();
     renderizar();
+    function exportarBackup() {
+  const dados = localStorage.getItem(STORAGE_KEY) || "[]";
+  const blob = new Blob([dados], { type: "application/json" });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement("a");
+  const hoje = new Date().toLocaleDateString("pt-BR").replace(/\//g, "-");
+  a.href = url;
+  a.download = `meu-salao-backup-${hoje}.json`;
+  a.click();
+  URL.revokeObjectURL(url);
+}
+
+function importarBackup(event) {
+  const file = event.target.files[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = function(e) {
+    try {
+      const parsed = JSON.parse(e.target.result);
+      if (!Array.isArray(parsed)) throw new Error("Formato inválido");
+      if (confirm("Deseja mesmo restaurar este backup? Os dados atuais serão substituídos.")) {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(parsed));
+        alert("Backup restaurado com sucesso!");
+        location.reload();
+      }
+    } catch (err) {
+      alert("Erro ao importar: verifique se o arquivo é um backup válido do Meu Salão.");
+    }
+  };
+  reader.readAsText(file);
+}
   </script>
 </body>
 </html>
