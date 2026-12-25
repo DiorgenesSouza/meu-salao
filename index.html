@@ -229,8 +229,17 @@
     }
 
     .item-info span {
+      display: block;
       font-size: 0.85rem;
       color: var(--muted);
+    }
+
+    .item-obs {
+      display: block;
+      margin-top: 4px;
+      font-size: 0.82rem;
+      color: var(--primary-dark);
+      font-style: italic;
     }
 
     .item-right {
@@ -367,6 +376,14 @@
         color: #4d2c38;
       }
 
+      .pdf-obs {
+        display: block;
+        margin-top: 3px;
+        font-size: 9.2pt;
+        color: #5a4b52;
+        font-style: italic;
+      }
+
       .pdf-col-valor {
         text-align: right !important;
         white-space: nowrap;
@@ -453,6 +470,11 @@
         <input type="text" id="valor" inputmode="decimal" placeholder="Ex.: 50,00 ou 1.500" />
       </div>
 
+      <div class="field">
+        <label for="observacao">Observações (opcional)</label>
+        <input type="text" id="observacao" placeholder="Ex.: alergia a esmalte, preferência de formato" />
+      </div>
+
       <button class="btn-primary" id="btnSalvar">Adicionar atendimento</button>
     </div>
 
@@ -516,6 +538,7 @@
     const dataFiltroEl = document.getElementById("dataFiltro");
     const clienteEl = document.getElementById("cliente");
     const valorEl = document.getElementById("valor");
+    const observacaoEl = document.getElementById("observacao");
     const btnSalvarEl = document.getElementById("btnSalvar");
     const listaEl = document.getElementById("lista");
     const totalDiaEl = document.getElementById("totalDia");
@@ -613,18 +636,22 @@
         return;
       }
 
-      listaEl.innerHTML = doDia.map(item => `
-        <div class="item">
-          <div class="item-info">
-            <strong>${escaparHTML(item.cliente)}</strong>
-            <span>${escaparHTML(item.servico)} · ${formatarDataBR(item.data)}</span>
+      listaEl.innerHTML = doDia.map(item => {
+        const obsTexto = String(item.observacao || "").trim();
+        return `
+          <div class="item">
+            <div class="item-info">
+              <strong>${escaparHTML(item.cliente)}</strong>
+              <span>${escaparHTML(item.servico)} · ${formatarDataBR(item.data)}</span>
+              ${obsTexto ? `<span class="item-obs">Obs.: ${escaparHTML(obsTexto)}</span>` : ""}
+            </div>
+            <div class="item-right">
+              <span class="item-price">${formatarMoeda(Number(item.valor) || 0)}</span>
+              <button class="btn-delete" onclick="excluir(${item.id})">Excluir</button>
+            </div>
           </div>
-          <div class="item-right">
-            <span class="item-price">${formatarMoeda(Number(item.valor) || 0)}</span>
-            <button class="btn-delete" onclick="excluir(${item.id})">Excluir</button>
-          </div>
-        </div>
-      `).join("");
+        `;
+      }).join("");
     }
 
     function excluir(id) {
@@ -690,10 +717,14 @@
           const servicosTexto = Array.isArray(item.servicos)
             ? item.servicos.join(", ")
             : (item.servico || "");
+          const obsTexto = String(item.observacao || "").trim();
 
           return `
             <tr>
-              <td>${escaparHTML(item.cliente || "")}</td>
+              <td>
+                ${escaparHTML(item.cliente || "")}
+                ${obsTexto ? `<span class="pdf-obs">Obs.: ${escaparHTML(obsTexto)}</span>` : ""}
+              </td>
               <td>${escaparHTML(servicosTexto)}</td>
               <td class="pdf-col-valor">${formatarMoeda(valorNum)}</td>
             </tr>
@@ -728,6 +759,7 @@
     btnSalvarEl.addEventListener("click", () => {
       const cliente = clienteEl.value.trim();
       const valor = parseValorBR(valorEl.value);
+      const observacao = observacaoEl.value.trim();
       const data = dataFiltroEl.value || hojeISO();
 
       if (!cliente) {
@@ -753,12 +785,14 @@
         data,
         cliente,
         servico: servicosSelecionados.join(", "),
+        observacao,
         valor
       });
 
       salvarAtendimentos(todos);
       clienteEl.value = "";
       valorEl.value = "";
+      observacaoEl.value = "";
 
       servicosSelecionados = ["Pé"];
       chips.forEach(c => {
