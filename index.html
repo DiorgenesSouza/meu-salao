@@ -845,10 +845,10 @@
           type="button"
           class="btn-collapse"
           id="btnTogglePeriodo"
-          aria-expanded="true"
+          aria-expanded="false"
           aria-controls="corpoPeriodo"
         >
-          Recolher ▴
+          Expandir ▾
         </button>
       </div>
 
@@ -859,7 +859,7 @@
         </div>
       </div>
 
-      <div class="period-body" id="corpoPeriodo">
+      <div class="period-body collapsed" id="corpoPeriodo">
         <div class="period-range" id="intervaloPeriodo"></div>
         <div class="period-metrics">
           <div class="metric-box">
@@ -1134,7 +1134,8 @@
 
     let filtroServicoAtivo = "Todos";
     let periodoAtivo = "semanal";
-    let resumoRecolhido = localStorage.getItem(COLLAPSE_KEY) === "1";
+    const estadoSalvo = localStorage.getItem(COLLAPSE_KEY);
+    let resumoRecolhido = estadoSalvo === null ? true : estadoSalvo === "1";
 
     let editServicosSelecionados = [];
     let valoresDetalheEdit = {};
