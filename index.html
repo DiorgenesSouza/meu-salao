@@ -4,6 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="theme-color" content="#c0567d" />
+  <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-title" content="Meu Salão" />
   <link rel="manifest" href="manifest.json" />
@@ -821,12 +822,12 @@
       <div class="summary-grid">
         <div class="summary-box">
           <div class="total-label" id="labelTotal">Total do dia</div>
-          <div class="total-value" id="totalDia">R\$ 0,00</div>
+          <div class="total-value" id="totalDia">R$ 0,00</div>
         </div>
         <div class="summary-box">
           <div class="total-label">Total com desconto dos 30%</div>
-          <div class="total-value" id="totalLiquido">R\$ 0,00</div>
-          <div class="sub-commission" id="valorSalao">Salão (30%): R\$ 0,00</div>
+          <div class="total-value" id="totalLiquido">R$ 0,00</div>
+          <div class="sub-commission" id="valorSalao">Salão (30%): R$ 0,00</div>
         </div>
       </div>
       <div class="filter-note" id="notaFiltro"></div>
@@ -863,20 +864,20 @@
         <div class="period-metrics">
           <div class="metric-box">
             <div class="metric-label">Bruto do período</div>
-            <div class="metric-value" id="periodoBruto">R\$ 0,00</div>
+            <div class="metric-value" id="periodoBruto">R$ 0,00</div>
             <div class="metric-meta" id="periodoQtd">0 atendimentos</div>
           </div>
           <div class="metric-box">
             <div class="metric-label">Líquido (70%)</div>
-            <div class="metric-value" id="periodoLiquido">R\$ 0,00</div>
-            <div class="metric-meta" id="periodoSalao">Salão (30%): R\$ 0,00</div>
+            <div class="metric-value" id="periodoLiquido">R$ 0,00</div>
+            <div class="metric-meta" id="periodoSalao">Salão (30%): R$ 0,00</div>
           </div>
           <div class="metric-box span-2">
             <div>
               <div class="metric-label">Média por dia atendido</div>
               <div class="metric-meta" id="periodoDiasAtivos">0 dias com movimento</div>
             </div>
-            <div class="metric-value" id="periodoMediaDia">R\$ 0,00</div>
+            <div class="metric-value" id="periodoMediaDia">R$ 0,00</div>
           </div>
         </div>
       </div>
@@ -907,14 +908,14 @@
         <div class="breakdown-box" id="boxDetalhe">
           <div class="breakdown-grid" id="gridDetalhe"></div>
           <div class="breakdown-footer">
-            <span id="somaDetalhe">Soma detalhada: R\$ 0,00</span>
+            <span id="somaDetalhe">Soma detalhada: R$ 0,00</span>
             <button type="button" class="btn-sync-total" id="btnUsarSoma">Jogar soma no total</button>
           </div>
         </div>
       </div>
 
       <div class="field">
-        <label for="valor">Valor total (R\$)</label>
+        <label for="valor">Valor total (R$)</label>
         <input type="text" id="valor" inputmode="decimal" placeholder="Ex.: 50,00 ou 1.500" />
       </div>
 
@@ -989,14 +990,14 @@
         <div class="breakdown-box" id="editBoxDetalhe">
           <div class="breakdown-grid" id="editGridDetalhe"></div>
           <div class="breakdown-footer">
-            <span id="editSomaDetalhe">Soma detalhada: R\$ 0,00</span>
+            <span id="editSomaDetalhe">Soma detalhada: R$ 0,00</span>
             <button type="button" class="btn-sync-total" id="btnEditUsarSoma">Jogar soma no total</button>
           </div>
         </div>
       </div>
 
       <div class="field">
-        <label for="editValor">Valor total (R\$)</label>
+        <label for="editValor">Valor total (R$)</label>
         <input type="text" id="editValor" inputmode="decimal" />
       </div>
 
@@ -1033,15 +1034,15 @@
     <div class="pdf-resumo">
       <div class="pdf-linha-resumo">
         <span id="pdfLabelTotal">Total do dia</span>
-        <strong id="pdfTotalValor">R\$ 0,00</strong>
+        <strong id="pdfTotalValor">R$ 0,00</strong>
       </div>
       <div class="pdf-linha-sub">
         <span>Desconto empresa / salão (30%)</span>
-        <span id="pdfSalaoValor">R\$ 0,00</span>
+        <span id="pdfSalaoValor">R$ 0,00</span>
       </div>
       <div class="pdf-linha-resumo pdf-linha-destaque">
         <span>Total com desconto dos 30%</span>
-        <strong id="pdfLiquidoValor">R\$ 0,00</strong>
+        <strong id="pdfLiquidoValor">R$ 0,00</strong>
       </div>
     </div>
 
@@ -1051,17 +1052,17 @@
       <div class="pdf-periodo-grid">
         <div class="pdf-periodo-item">
           <span class="pdf-periodo-label">Bruto do período</span>
-          <span class="pdf-periodo-valor" id="pdfPeriodoBruto">R\$ 0,00</span>
+          <span class="pdf-periodo-valor" id="pdfPeriodoBruto">R$ 0,00</span>
           <span class="pdf-periodo-meta" id="pdfPeriodoQtd">0 atendimentos</span>
         </div>
         <div class="pdf-periodo-item">
           <span class="pdf-periodo-label">Líquido (70%)</span>
-          <span class="pdf-periodo-valor" id="pdfPeriodoLiquido">R\$ 0,00</span>
-          <span class="pdf-periodo-meta" id="pdfPeriodoSalao">Salão (30%): R\$ 0,00</span>
+          <span class="pdf-periodo-valor" id="pdfPeriodoLiquido">R$ 0,00</span>
+          <span class="pdf-periodo-meta" id="pdfPeriodoSalao">Salão (30%): R$ 0,00</span>
         </div>
         <div class="pdf-periodo-item">
           <span class="pdf-periodo-label">Média por dia atendido</span>
-          <span class="pdf-periodo-valor" id="pdfPeriodoMediaDia">R\$ 0,00</span>
+          <span class="pdf-periodo-valor" id="pdfPeriodoMediaDia">R$ 0,00</span>
           <span class="pdf-periodo-meta" id="pdfPeriodoDiasAtivos">0 dias com movimento</span>
         </div>
       </div>
@@ -1160,3 +1161,797 @@
       const dia = String(dateObj.getDate()).padStart(2, "0");
       return `${ano}-${mes}-${dia}`;
     }
+
+    function dataLocalDeISO(iso) {
+      const [ano, mes, dia] = String(iso || "").split("-").map(Number);
+      if (!ano || !mes || !dia) return new Date();
+      return new Date(ano, mes - 1, dia);
+    }
+
+    function formatarDataBR(iso) {
+      if (!iso) return "";
+      const [ano, mes, dia] = iso.split("-");
+      return `${dia}/${mes}/${ano}`;
+    }
+
+    function obterIntervaloPeriodo(dataISO, tipo) {
+      const base = dataLocalDeISO(dataISO);
+
+      if (tipo === "mensal") {
+        const inicio = new Date(base.getFullYear(), base.getMonth(), 1);
+        const fim = new Date(base.getFullYear(), base.getMonth() + 1, 0);
+        const nomeMes = base.toLocaleDateString("pt-BR", { month: "long", year: "numeric" });
+        return {
+          inicioISO: isoDeDataLocal(inicio),
+          fimISO: isoDeDataLocal(fim),
+          descricao: `${nomeMes.charAt(0).toUpperCase() + nomeMes.slice(1)} (${formatarDataBR(isoDeDataLocal(inicio))} a ${formatarDataBR(isoDeDataLocal(fim))})`
+        };
+      }
+
+      // Semana de trabalho: Terça (2) a Sábado (6)
+      const diaSemana = base.getDay();
+      let diffTerca;
+
+      if (diaSemana === 0) {
+        diffTerca = -5;
+      } else if (diaSemana === 1) {
+        diffTerca = 1;
+      } else {
+        diffTerca = 2 - diaSemana;
+      }
+
+      const inicio = new Date(base.getFullYear(), base.getMonth(), base.getDate() + diffTerca);
+      const fim = new Date(inicio.getFullYear(), inicio.getMonth(), inicio.getDate() + 4);
+
+      return {
+        inicioISO: isoDeDataLocal(inicio),
+        fimISO: isoDeDataLocal(fim),
+        descricao: `Ter ${formatarDataBR(isoDeDataLocal(inicio))} a Sáb ${formatarDataBR(isoDeDataLocal(fim))}`
+      };
+    }
+
+    function escaparHTML(texto) {
+      return String(texto)
+        .replaceAll("&", "&amp;")
+        .replaceAll("<", "&lt;")
+        .replaceAll(">", "&gt;")
+        .replaceAll('"', "&quot;");
+    }
+
+    function parseValorBR(texto) {
+      let limpo = String(texto || "")
+        .replace(/R\$/gi, "")
+        .replace(/\s+/g, "")
+        .trim();
+
+      if (!limpo) return NaN;
+
+      if (limpo.includes(",") && limpo.includes(".")) {
+        limpo = limpo.replace(/\./g, "").replace(",", ".");
+      } else if (limpo.includes(",")) {
+        limpo = limpo.replace(",", ".");
+      } else if (/^\d{1,3}(\.\d{3})+$/.test(limpo)) {
+        limpo = limpo.replace(/\./g, "");
+      }
+
+      return Number(limpo);
+    }
+
+    function formatarMoeda(valor) {
+      return Number(valor || 0).toLocaleString("pt-BR", {
+        style: "currency",
+        currency: "BRL"
+      });
+    }
+
+    function formatarNumeroInput(valor) {
+      return Number(valor || 0).toLocaleString("pt-BR", {
+        minimumFractionDigits: 2,
+        maximumFractionDigits: 2
+      });
+    }
+
+    function carregarAtendimentos() {
+      try {
+        return JSON.parse(localStorage.getItem(STORAGE_KEY)) || [];
+      } catch {
+        return [];
+      }
+    }
+
+    function salvarAtendimentos(dados) {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(dados));
+    }
+
+    function obterServicosItem(item) {
+      if (Array.isArray(item.servicos) && item.servicos.length > 0) {
+        return item.servicos.map(s => String(s).trim()).filter(Boolean);
+      }
+      return String(item.servico || "")
+        .split(",")
+        .map(s => s.trim())
+        .filter(Boolean);
+    }
+
+    function obterDetalheValido(item) {
+      const det = item && typeof item.valoresServicos === "object" && item.valoresServicos !== null
+        ? item.valoresServicos
+        : null;
+      if (!det) return null;
+
+      const limpo = {};
+      let temAlgum = false;
+      for (const [k, v] of Object.entries(det)) {
+        const num = Number(v);
+        if (Number.isFinite(num) && num > 0) {
+          limpo[k] = num;
+          temAlgum = true;
+        }
+      }
+      return temAlgum ? limpo : null;
+    }
+
+    function somaDetalhe(det) {
+      if (!det) return 0;
+      return Object.values(det).reduce((acc, v) => acc + (Number(v) || 0), 0);
+    }
+
+    function renderizarCaixaDetalhe(gridEl, somaEl, servicosArr, mapaValores, onChangeMap) {
+      if (servicosArr.length === 0) {
+        gridEl.innerHTML = `<div class="empty" style="grid-column: 1 / -1; padding: 6px 0;">Selecione ao menos um serviço.</div>`;
+        somaEl.textContent = "Soma detalhada: R$ 0,00";
+        return;
+      }
+
+      gridEl.innerHTML = servicosArr.map((srv, idx) => {
+        const valAtual = mapaValores[srv];
+        const textoValor = Number.isFinite(Number(valAtual)) && Number(valAtual) > 0
+          ? formatarNumeroInput(valAtual)
+          : "";
+        return `
+          <div class="breakdown-item">
+            <label for="det_${idx}_${escaparHTML(srv)}">${escaparHTML(srv)}</label>
+            <input
+              type="text"
+              inputmode="decimal"
+              data-srv="${escaparHTML(srv)}"
+              value="${escaparHTML(textoValor)}"
+              placeholder="0,00"
+            />
+          </div>
+        `;
+      }).join("");
+
+      const inputs = gridEl.querySelectorAll("input[data-srv]");
+      const atualizarSoma = () => {
+        const novoMapa = {};
+        let total = 0;
+        inputs.forEach(inp => {
+          const srv = inp.dataset.srv;
+          const num = parseValorBR(inp.value);
+          if (Number.isFinite(num) && num > 0) {
+            novoMapa[srv] = num;
+            total += num;
+          }
+        });
+        onChangeMap(novoMapa);
+        somaEl.textContent = `Soma detalhada: ${formatarMoeda(total)}`;
+      };
+
+      inputs.forEach(inp => {
+        inp.addEventListener("input", atualizarSoma);
+      });
+
+      atualizarSoma();
+    }
+
+    function coletarDetalheFormulario(servicosArr, mapaAtual) {
+      const resultado = {};
+      let temAlgum = false;
+      servicosArr.forEach(srv => {
+        const num = Number(mapaAtual[srv]);
+        if (Number.isFinite(num) && num > 0) {
+          resultado[srv] = num;
+          temAlgum = true;
+        }
+      });
+      return temAlgum ? resultado : null;
+    }
+
+    function obterAtendimentosDaData(dataISO) {
+      return carregarAtendimentos().filter(item => item.data === dataISO);
+    }
+
+    function itemContemServico(item, servicoAlvo) {
+      if (servicoAlvo === "Todos") return true;
+      return obterServicosItem(item).includes(servicoAlvo);
+    }
+
+    function obterAtendimentosFiltrados(dataISO) {
+      return obterAtendimentosDaData(dataISO).filter(item => itemContemServico(item, filtroServicoAtivo));
+    }
+
+    function valorDoItemNoFiltro(item, filtro) {
+      if (filtro === "Todos") {
+        return { valor: Number(item.valor) || 0, detalhado: false };
+      }
+      const det = obterDetalheValido(item);
+      if (det && Number.isFinite(Number(det[filtro])) && Number(det[filtro]) > 0) {
+        return { valor: Number(det[filtro]), detalhado: true };
+      }
+      return { valor: Number(item.valor) || 0, detalhado: false };
+    }
+
+    function calcularDadosPeriodo(dataSelecionada, tipo) {
+      const infoPeriodo = obterIntervaloPeriodo(dataSelecionada, tipo);
+      const todos = carregarAtendimentos();
+
+      const noPeriodo = todos.filter(item => {
+        if (!item.data) return false;
+        const dentroData = item.data >= infoPeriodo.inicioISO && item.data <= infoPeriodo.fimISO;
+        return dentroData && itemContemServico(item, filtroServicoAtivo);
+      });
+
+      let bruto = 0;
+      const diasAtivos = new Set();
+
+      noPeriodo.forEach(item => {
+        bruto += valorDoItemNoFiltro(item, filtroServicoAtivo).valor;
+        diasAtivos.add(item.data);
+      });
+
+      const salao = bruto * PERC_EMPRESA;
+      const liquido = bruto * PERC_PROFISSIONAL;
+      const mediaDia = diasAtivos.size > 0 ? bruto / diasAtivos.size : 0;
+
+      return {
+        tipo,
+        titulo: tipo === "mensal" ? "Resumo mensal" : "Resumo semanal",
+        intervalo: infoPeriodo.descricao,
+        quantidade: noPeriodo.length,
+        diasAtivos: diasAtivos.size,
+        bruto,
+        salao,
+        liquido,
+        mediaDia
+      };
+    }
+
+    function renderizarResumoPeriodo(dataSelecionada) {
+      const dados = calcularDadosPeriodo(dataSelecionada, periodoAtivo);
+      const sufixoFiltro = filtroServicoAtivo === "Todos" ? "" : ` · Filtro: ${filtroServicoAtivo}`;
+
+      tituloPeriodoEl.textContent = dados.titulo;
+      intervaloPeriodoEl.textContent = `${dados.intervalo}${sufixoFiltro}`;
+
+      periodoBrutoEl.textContent = formatarMoeda(dados.bruto);
+      periodoQtdEl.textContent = `${dados.quantidade} ${dados.quantidade === 1 ? "atendimento" : "atendimentos"}`;
+      periodoLiquidoEl.textContent = formatarMoeda(dados.liquido);
+      periodoSalaoEl.textContent = `Salão (30%): ${formatarMoeda(dados.salao)}`;
+      periodoMediaDiaEl.textContent = formatarMoeda(dados.mediaDia);
+      periodoDiasAtivosEl.textContent = `${dados.diasAtivos} ${dados.diasAtivos === 1 ? "dia com movimento" : "dias com movimento"}`;
+    }
+
+    function renderizar() {
+      const dataSelecionada = dataFiltroEl.value || hojeISO();
+      const doDia = obterAtendimentosFiltrados(dataSelecionada);
+
+      let total = 0;
+      let algumSemDetalheNoFiltro = false;
+      let algumComDetalheNoFiltro = false;
+
+      doDia.forEach(item => {
+        const info = valorDoItemNoFiltro(item, filtroServicoAtivo);
+        total += info.valor;
+        if (filtroServicoAtivo !== "Todos") {
+          if (info.detalhado) algumComDetalheNoFiltro = true;
+          else algumSemDetalheNoFiltro = true;
+        }
+      });
+
+      const parteSalao = total * PERC_EMPRESA;
+      const liquidoProfissional = total * PERC_PROFISSIONAL;
+
+      labelTotalEl.textContent = filtroServicoAtivo === "Todos"
+        ? "Total do dia"
+        : `Total (${filtroServicoAtivo})`;
+      totalDiaEl.textContent = formatarMoeda(total);
+      totalLiquidoEl.textContent = formatarMoeda(liquidoProfissional);
+      valorSalaoEl.textContent = `Salão (30%): ${formatarMoeda(parteSalao)}`;
+      qtdEl.textContent = `${doDia.length} ${doDia.length === 1 ? "atendimento" : "atendimentos"}`;
+
+      if (filtroServicoAtivo === "Todos") {
+        notaFiltroEl.classList.remove("visible");
+        notaFiltroEl.textContent = "";
+      } else if (doDia.length === 0) {
+        notaFiltroEl.classList.add("visible");
+        notaFiltroEl.textContent = `Filtro: ${filtroServicoAtivo} · Nenhum atendimento encontrado.`;
+      } else if (algumSemDetalheNoFiltro && algumComDetalheNoFiltro) {
+        notaFiltroEl.classList.add("visible");
+        notaFiltroEl.textContent = `Filtro: ${filtroServicoAtivo} · Mistura de preço detalhado e total de combo (sem rateio automático).`;
+      } else if (algumSemDetalheNoFiltro) {
+        notaFiltroEl.classList.add("visible");
+        notaFiltroEl.textContent = `Filtro: ${filtroServicoAtivo} (inclui combos) · Valores sem detalhamento entram pelo total do atendimento.`;
+      } else {
+        notaFiltroEl.classList.add("visible");
+        notaFiltroEl.textContent = `Filtro: ${filtroServicoAtivo} · Somando apenas o valor detalhado de ${filtroServicoAtivo}.`;
+      }
+
+      renderizarResumoPeriodo(dataSelecionada);
+
+      if (doDia.length === 0) {
+        listaEl.innerHTML = filtroServicoAtivo === "Todos"
+          ? `<div class="empty">Nenhum atendimento nessa data.</div>`
+          : `<div class="empty">Nenhum atendimento com "${escaparHTML(filtroServicoAtivo)}" nessa data.</div>`;
+        return;
+      }
+
+      listaEl.innerHTML = doDia.map(item => {
+        const servicosArr = obterServicosItem(item);
+        const servicosTexto = servicosArr.join(", ") || item.servico || "";
+        const obsTexto = String(item.observacao || "").trim();
+        const det = obterDetalheValido(item);
+        const infoFiltro = valorDoItemNoFiltro(item, filtroServicoAtivo);
+
+        const detalheTexto = det
+          ? servicosArr
+              .filter(s => det[s])
+              .map(s => `${s} ${formatarMoeda(det[s])}`)
+              .join(" · ")
+          : "";
+
+        return `
+          <div class="item">
+            <div class="item-info">
+              <strong>${escaparHTML(item.cliente)}</strong>
+              <span>${escaparHTML(servicosTexto)} · ${formatarDataBR(item.data)}</span>
+              ${detalheTexto ? `<span class="item-breakdown">Detalhe: ${escaparHTML(detalheTexto)}</span>` : ""}
+              ${obsTexto ? `<span class="item-obs">Obs.: ${escaparHTML(obsTexto)}</span>` : ""}
+            </div>
+            <div class="item-right">
+              <span class="item-price">${formatarMoeda(infoFiltro.valor)}</span>
+              ${filtroServicoAtivo !== "Todos" && infoFiltro.detalhado
+                ? `<span class="item-subprice">Total: ${formatarMoeda(Number(item.valor) || 0)}</span>`
+                : ""}
+              <div class="item-actions">
+                <button type="button" class="btn-edit" onclick="abrirEdicao(${item.id})">Editar</button>
+                <button type="button" class="btn-delete" onclick="excluir(${item.id})">Excluir</button>
+              </div>
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function abrirEdicao(id) {
+      const todos = carregarAtendimentos();
+      const item = todos.find(registro => registro.id === id);
+      if (!item) return;
+
+      idEmEdicao = id;
+      editClienteEl.value = item.cliente || "";
+      editDataEl.value = item.data || hojeISO();
+      editValorEl.value = formatarNumeroInput(item.valor || 0);
+      editObservacaoEl.value = item.observacao || "";
+
+      editServicosSelecionados = [...obterServicosItem(item)];
+      editChips.forEach(chip => {
+        chip.classList.toggle("active", editServicosSelecionados.includes(chip.dataset.servico));
+      });
+
+      const det = obterDetalheValido(item);
+      valoresDetalheEdit = det ? { ...det } : {};
+      detalheAbertoEdit = Boolean(det);
+      editBoxDetalheEl.classList.toggle("open", detalheAbertoEdit);
+      btnEditToggleDetalheEl.textContent = detalheAbertoEdit
+        ? "− Ocultar detalhamento por serviço"
+        : "+ Detalhar preço por serviço (opcional)";
+
+      renderizarCaixaDetalhe(
+        editGridDetalheEl,
+        editSomaDetalheEl,
+        editServicosSelecionados,
+        valoresDetalheEdit,
+        (novoMapa) => { valoresDetalheEdit = novoMapa; }
+      );
+
+      modalEditarEl.classList.add("open");
+      editClienteEl.focus();
+    }
+
+    function fecharEdicao() {
+      idEmEdicao = null;
+      editServicosSelecionados = [];
+      valoresDetalheEdit = {};
+      detalheAbertoEdit = false;
+      modalEditarEl.classList.remove("open");
+    }
+
+    function excluir(id) {
+      const todos = carregarAtendimentos().filter(item => item.id !== id);
+      salvarAtendimentos(todos);
+      renderizar();
+    }
+
+    function exportarBackup() {
+      const dados = carregarAtendimentos();
+      const blob = new Blob([JSON.stringify(dados)], { type: "application/json" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = `meu-salao-backup-${hojeISO().split("-").reverse().join("-")}.json`;
+      a.click();
+      URL.revokeObjectURL(url);
+    }
+
+    function importarBackup(arquivo) {
+      if (!arquivo) return;
+      const leitor = new FileReader();
+      leitor.onload = () => {
+        try {
+          const parsed = JSON.parse(leitor.result);
+          if (!Array.isArray(parsed)) {
+            alert("Arquivo de backup inválido.");
+            return;
+          }
+          if (!confirm("Deseja mesmo restaurar este backup? Os dados atuais serão substituídos.")) {
+            return;
+          }
+          salvarAtendimentos(parsed);
+          alert("Backup restaurado com sucesso!");
+          renderizar();
+        } catch {
+          alert("Não foi possível ler o arquivo JSON.");
+        }
+      };
+      leitor.readAsText(arquivo);
+    }
+
+    function exportarPDF() {
+      const dataISO = dataFiltroEl.value || hojeISO();
+      const doDia = obterAtendimentosFiltrados(dataISO);
+      const dadosPeriodo = calcularDadosPeriodo(dataISO, periodoAtivo);
+
+      const pdfDataEl = document.getElementById("pdfData");
+      const pdfLinhasEl = document.getElementById("pdfLinhas");
+      const pdfLabelTotalEl = document.getElementById("pdfLabelTotal");
+      const pdfTotalValorEl = document.getElementById("pdfTotalValor");
+      const pdfSalaoValorEl = document.getElementById("pdfSalaoValor");
+      const pdfLiquidoValorEl = document.getElementById("pdfLiquidoValor");
+
+      const pdfPeriodoTituloEl = document.getElementById("pdfPeriodoTitulo");
+      const pdfPeriodoIntervaloEl = document.getElementById("pdfPeriodoIntervalo");
+      const pdfPeriodoBrutoEl = document.getElementById("pdfPeriodoBruto");
+      const pdfPeriodoQtdEl = document.getElementById("pdfPeriodoQtd");
+      const pdfPeriodoLiquidoEl = document.getElementById("pdfPeriodoLiquido");
+      const pdfPeriodoSalaoEl = document.getElementById("pdfPeriodoSalao");
+      const pdfPeriodoMediaDiaEl = document.getElementById("pdfPeriodoMediaDia");
+      const pdfPeriodoDiasAtivosEl = document.getElementById("pdfPeriodoDiasAtivos");
+
+      pdfDataEl.textContent = filtroServicoAtivo === "Todos"
+        ? `Data: ${formatarDataBR(dataISO)}`
+        : `Data: ${formatarDataBR(dataISO)} · Filtro: ${filtroServicoAtivo}`;
+
+      pdfLabelTotalEl.textContent = filtroServicoAtivo === "Todos"
+        ? "Total do dia"
+        : `Total (${filtroServicoAtivo})`;
+
+      let total = 0;
+
+      if (doDia.length === 0) {
+        pdfLinhasEl.innerHTML = `<tr><td colspan="3">Nenhum atendimento nessa data.</td></tr>`;
+      } else {
+        pdfLinhasEl.innerHTML = doDia.map(item => {
+          const infoFiltro = valorDoItemNoFiltro(item, filtroServicoAtivo);
+          total += infoFiltro.valor;
+
+          const servicosArr = obterServicosItem(item);
+          const servicosTexto = servicosArr.join(", ") || item.servico || "";
+          const obsTexto = String(item.observacao || "").trim();
+          const det = obterDetalheValido(item);
+          const detalheTexto = det
+            ? servicosArr
+                .filter(s => det[s])
+                .map(s => `${s} ${formatarMoeda(det[s])}`)
+                .join(" · ")
+            : "";
+
+          return `
+            <tr>
+              <td>
+                ${escaparHTML(item.cliente || "")}
+                ${detalheTexto ? `<span class="pdf-sub">Detalhe: ${escaparHTML(detalheTexto)}</span>` : ""}
+                ${obsTexto ? `<span class="pdf-obs">Obs.: ${escaparHTML(obsTexto)}</span>` : ""}
+              </td>
+              <td>${escaparHTML(servicosTexto)}</td>
+              <td class="pdf-col-valor">${formatarMoeda(infoFiltro.valor)}</td>
+            </tr>
+          `;
+        }).join("");
+      }
+
+      const parteSalao = total * PERC_EMPRESA;
+      const liquidoProfissional = total * PERC_PROFISSIONAL;
+
+      pdfTotalValorEl.textContent = formatarMoeda(total);
+      pdfSalaoValorEl.textContent = formatarMoeda(parteSalao);
+      pdfLiquidoValorEl.textContent = formatarMoeda(liquidoProfissional);
+
+      const sufixoFiltro = filtroServicoAtivo === "Todos" ? "" : ` · Filtro: ${filtroServicoAtivo}`;
+      pdfPeriodoTituloEl.textContent = dadosPeriodo.titulo;
+      pdfPeriodoIntervaloEl.textContent = `${dadosPeriodo.intervalo}${sufixoFiltro}`;
+      pdfPeriodoBrutoEl.textContent = formatarMoeda(dadosPeriodo.bruto);
+      pdfPeriodoQtdEl.textContent = `${dadosPeriodo.quantidade} ${dadosPeriodo.quantidade === 1 ? "atendimento" : "atendimentos"}`;
+      pdfPeriodoLiquidoEl.textContent = formatarMoeda(dadosPeriodo.liquido);
+      pdfPeriodoSalaoEl.textContent = `Salão (30%): ${formatarMoeda(dadosPeriodo.salao)}`;
+      pdfPeriodoMediaDiaEl.textContent = formatarMoeda(dadosPeriodo.mediaDia);
+      pdfPeriodoDiasAtivosEl.textContent = `${dadosPeriodo.diasAtivos} ${dadosPeriodo.diasAtivos === 1 ? "dia com movimento" : "dias com movimento"}`;
+
+      window.print();
+    }
+
+    btnTogglePeriodoEl.addEventListener("click", () => {
+      resumoRecolhido = !resumoRecolhido;
+      localStorage.setItem(COLLAPSE_KEY, resumoRecolhido ? "1" : "0");
+      aplicarEstadoRecolhimento();
+    });
+
+    periodTabs.forEach(tab => {
+      tab.addEventListener("click", () => {
+        periodoAtivo = tab.dataset.periodo;
+        periodTabs.forEach(t => t.classList.toggle("active", t === tab));
+        if (resumoRecolhido) {
+          resumoRecolhido = false;
+          localStorage.setItem(COLLAPSE_KEY, "0");
+          aplicarEstadoRecolhimento();
+        }
+        renderizarResumoPeriodo(dataFiltroEl.value || hojeISO());
+      });
+    });
+
+    btnToggleDetalheEl.addEventListener("click", () => {
+      detalheAbertoNovo = !detalheAbertoNovo;
+      boxDetalheEl.classList.toggle("open", detalheAbertoNovo);
+      btnToggleDetalheEl.textContent = detalheAbertoNovo
+        ? "− Ocultar detalhamento por serviço"
+        : "+ Detalhar preço por serviço (opcional)";
+      if (detalheAbertoNovo) {
+        renderizarCaixaDetalhe(
+          gridDetalheEl,
+          somaDetalheEl,
+          servicosSelecionados,
+          valoresDetalheNovo,
+          (novoMapa) => { valoresDetalheNovo = novoMapa; }
+        );
+      }
+    });
+
+    btnUsarSomaEl.addEventListener("click", () => {
+      const total = somaDetalhe(valoresDetalheNovo);
+      if (total > 0) {
+        valorEl.value = formatarNumeroInput(total);
+      }
+    });
+
+    btnEditToggleDetalheEl.addEventListener("click", () => {
+      detalheAbertoEdit = !detalheAbertoEdit;
+      editBoxDetalheEl.classList.toggle("open", detalheAbertoEdit);
+      btnEditToggleDetalheEl.textContent = detalheAbertoEdit
+        ? "− Ocultar detalhamento por serviço"
+        : "+ Detalhar preço por serviço (opcional)";
+      if (detalheAbertoEdit) {
+        renderizarCaixaDetalhe(
+          editGridDetalheEl,
+          editSomaDetalheEl,
+          editServicosSelecionados,
+          valoresDetalheEdit,
+          (novoMapa) => { valoresDetalheEdit = novoMapa; }
+        );
+      }
+    });
+
+    btnEditUsarSomaEl.addEventListener("click", () => {
+      const total = somaDetalhe(valoresDetalheEdit);
+      if (total > 0) {
+        editValorEl.value = formatarNumeroInput(total);
+      }
+    });
+
+    filtroChips.forEach(chip => {
+      chip.addEventListener("click", () => {
+        filtroServicoAtivo = chip.dataset.filtro;
+        filtroChips.forEach(c => c.classList.toggle("active", c === chip));
+        renderizar();
+      });
+    });
+
+    chips.forEach(chip => {
+      chip.addEventListener("click", () => {
+        const servico = chip.dataset.servico;
+        chip.classList.toggle("active");
+
+        if (chip.classList.contains("active")) {
+          if (!servicosSelecionados.includes(servico)) {
+            servicosSelecionados.push(servico);
+          }
+        } else {
+          servicosSelecionados = servicosSelecionados.filter(s => s !== servico);
+          delete valoresDetalheNovo[servico];
+        }
+
+        if (detalheAbertoNovo) {
+          renderizarCaixaDetalhe(
+            gridDetalheEl,
+            somaDetalheEl,
+            servicosSelecionados,
+            valoresDetalheNovo,
+            (novoMapa) => { valoresDetalheNovo = novoMapa; }
+          );
+        }
+      });
+    });
+
+    editChips.forEach(chip => {
+      chip.addEventListener("click", () => {
+        const servico = chip.dataset.servico;
+        chip.classList.toggle("active");
+
+        if (chip.classList.contains("active")) {
+          if (!editServicosSelecionados.includes(servico)) {
+            editServicosSelecionados.push(servico);
+          }
+        } else {
+          editServicosSelecionados = editServicosSelecionados.filter(s => s !== servico);
+          delete valoresDetalheEdit[servico];
+        }
+
+        if (detalheAbertoEdit) {
+          renderizarCaixaDetalhe(
+            editGridDetalheEl,
+            editSomaDetalheEl,
+            editServicosSelecionados,
+            valoresDetalheEdit,
+            (novoMapa) => { valoresDetalheEdit = novoMapa; }
+          );
+        }
+      });
+    });
+
+    btnSalvarEl.addEventListener("click", () => {
+      const cliente = clienteEl.value.trim();
+      const observacao = observacaoEl.value.trim();
+      const data = dataFiltroEl.value || hojeISO();
+
+      const detalheFinal = detalheAbertoNovo
+        ? coletarDetalheFormulario(servicosSelecionados, valoresDetalheNovo)
+        : null;
+
+      let valor = parseValorBR(valorEl.value);
+      if ((!Number.isFinite(valor) || valor <= 0) && detalheFinal) {
+        valor = somaDetalhe(detalheFinal);
+      }
+
+      if (!cliente) {
+        alert("Digite o nome da cliente.");
+        clienteEl.focus();
+        return;
+      }
+
+      if (servicosSelecionados.length === 0) {
+        alert("Selecione pelo menos um serviço.");
+        return;
+      }
+
+      if (!Number.isFinite(valor) || valor <= 0) {
+        alert("Digite um valor válido.");
+        valorEl.focus();
+        return;
+      }
+
+      const todos = carregarAtendimentos();
+      todos.push({
+        id: Date.now(),
+        data,
+        cliente,
+        servico: servicosSelecionados.join(", "),
+        servicos: [...servicosSelecionados],
+        valoresServicos: detalheFinal,
+        observacao,
+        valor
+      });
+
+      salvarAtendimentos(todos);
+      clienteEl.value = "";
+      valorEl.value = "";
+      observacaoEl.value = "";
+      valoresDetalheNovo = {};
+      detalheAbertoNovo = false;
+      boxDetalheEl.classList.remove("open");
+      btnToggleDetalheEl.textContent = "+ Detalhar preço por serviço (opcional)";
+
+      servicosSelecionados = ["Pé"];
+      chips.forEach(c => {
+        c.classList.toggle("active", c.dataset.servico === "Pé");
+      });
+
+      clienteEl.focus();
+      renderizar();
+    });
+
+    btnSalvarEdicaoEl.addEventListener("click", () => {
+      if (idEmEdicao === null) return;
+
+      const cliente = editClienteEl.value.trim();
+      const data = editDataEl.value || hojeISO();
+      const observacao = editObservacaoEl.value.trim();
+
+      const detalheFinal = detalheAbertoEdit
+        ? coletarDetalheFormulario(editServicosSelecionados, valoresDetalheEdit)
+        : null;
+
+      let valor = parseValorBR(editValorEl.value);
+      if ((!Number.isFinite(valor) || valor <= 0) && detalheFinal) {
+        valor = somaDetalhe(detalheFinal);
+      }
+
+      if (!cliente) {
+        alert("Digite o nome da cliente.");
+        editClienteEl.focus();
+        return;
+      }
+
+      if (editServicosSelecionados.length === 0) {
+        alert("Selecione pelo menos um serviço.");
+        return;
+      }
+
+      if (!Number.isFinite(valor) || valor <= 0) {
+        alert("Digite um valor válido.");
+        editValorEl.focus();
+        return;
+      }
+
+      const todos = carregarAtendimentos().map(item => {
+        if (item.id !== idEmEdicao) return item;
+        return {
+          ...item,
+          cliente,
+          data,
+          servico: editServicosSelecionados.join(", "),
+          servicos: [...editServicosSelecionados],
+          valoresServicos: detalheFinal,
+          observacao,
+          valor
+        };
+      });
+
+      salvarAtendimentos(todos);
+      if (dataFiltroEl.value !== data) {
+        dataFiltroEl.value = data;
+      }
+      fecharEdicao();
+      renderizar();
+    });
+
+    btnFecharModalEl.addEventListener("click", fecharEdicao);
+    btnCancelarEdicaoEl.addEventListener("click", fecharEdicao);
+    modalEditarEl.addEventListener("click", (e) => {
+      if (e.target === modalEditarEl) fecharEdicao();
+    });
+
+    btnExportarEl.addEventListener("click", exportarBackup);
+    btnImportarEl.addEventListener("click", () => inputImportarEl.click());
+    inputImportarEl.addEventListener("change", (e) => {
+      importarBackup(e.target.files[0]);
+      e.target.value = "";
+    });
+    btnExportarPDFEl.addEventListener("click", exportarPDF);
+
+    dataFiltroEl.addEventListener("change", renderizar);
+
+    dataFiltroEl.value = hojeISO();
+    aplicarEstadoRecolhimento();
+    renderizar();
+  </script>
+</body>
+</html>
