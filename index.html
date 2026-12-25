@@ -70,21 +70,40 @@
       border: 1px solid var(--border);
     }
 
-    .total-box {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
+    .summary-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .summary-box {
+      background: #fdf8fa;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+      min-width: 0;
     }
 
     .total-label {
-      font-size: 0.85rem;
+      font-size: 0.78rem;
       color: var(--muted);
+      font-weight: 600;
+      line-height: 1.25;
     }
 
     .total-value {
-      font-size: 1.7rem;
+      font-size: 1.28rem;
       font-weight: 700;
       color: var(--primary-dark);
+      margin-top: 4px;
+      white-space: nowrap;
+    }
+
+    .sub-commission {
+      margin-top: 4px;
+      font-size: 0.74rem;
+      color: var(--muted);
+      line-height: 1.2;
     }
 
     .date-row {
@@ -353,13 +372,32 @@
         white-space: nowrap;
       }
 
-      .pdf-total {
+      .pdf-resumo {
         margin-top: 14px;
         padding-top: 10px;
         border-top: 2px solid #221b1e;
+      }
+
+      .pdf-linha-resumo {
         display: flex;
         justify-content: space-between;
+        font-size: 12pt;
+        margin-bottom: 6px;
+      }
+
+      .pdf-linha-sub {
+        display: flex;
+        justify-content: space-between;
+        font-size: 10pt;
+        color: #555;
+        margin-bottom: 4px;
+      }
+
+      .pdf-linha-destaque {
         font-size: 13pt;
+        font-weight: 700;
+        color: #9e4163;
+        margin-top: 6px;
       }
     }
   </style>
@@ -374,10 +412,15 @@
   <div class="container">
     <!-- Resumo do Dia -->
     <div class="card">
-      <div class="total-box">
-        <div>
+      <div class="summary-grid">
+        <div class="summary-box">
           <div class="total-label">Total do dia</div>
           <div class="total-value" id="totalDia">R$ 0,00</div>
+        </div>
+        <div class="summary-box">
+          <div class="total-label">Total com desconto dos 30%</div>
+          <div class="total-value" id="totalLiquido">R$ 0,00</div>
+          <div class="sub-commission" id="valorSalao">Salão (30%): R$ 0,00</div>
         </div>
       </div>
       <div class="date-row">
@@ -449,14 +492,26 @@
       <tbody id="pdfLinhas"></tbody>
     </table>
 
-    <div class="pdf-total">
-      <span>Total do dia</span>
-      <strong id="pdfTotalValor">R$ 0,00</strong>
+    <div class="pdf-resumo">
+      <div class="pdf-linha-resumo">
+        <span>Total do dia</span>
+        <strong id="pdfTotalValor">R$ 0,00</strong>
+      </div>
+      <div class="pdf-linha-sub">
+        <span>Desconto empresa / salão (30%)</span>
+        <span id="pdfSalaoValor">R$ 0,00</span>
+      </div>
+      <div class="pdf-linha-resumo pdf-linha-destaque">
+        <span>Total com desconto dos 30%</span>
+        <strong id="pdfLiquidoValor">R$ 0,00</strong>
+      </div>
     </div>
   </section>
 
   <script>
     const STORAGE_KEY = "meu_salao_atendimentos_v1";
+    const PERC_EMPRESA = 0.30;
+    const PERC_PROFISSIONAL = 0.70;
 
     const dataFiltroEl = document.getElementById("dataFiltro");
     const clienteEl = document.getElementById("cliente");
@@ -464,6 +519,8 @@
     const btnSalvarEl = document.getElementById("btnSalvar");
     const listaEl = document.getElementById("lista");
     const totalDiaEl = document.getElementById("totalDia");
+    const totalLiquidoEl = document.getElementById("totalLiquido");
+    const valorSalaoEl = document.getElementById("valorSalao");
     const qtdEl = document.getElementById("qtdAtendimentos");
     const chips = document.querySelectorAll(".chip");
 
@@ -543,7 +600,12 @@
       const doDia = obterAtendimentosDaData(dataSelecionada);
 
       const total = doDia.reduce((acc, item) => acc + (Number(item.valor) || 0), 0);
+      const parteSalao = total * PERC_EMPRESA;
+      const liquidoProfissional = total * PERC_PROFISSIONAL;
+
       totalDiaEl.textContent = formatarMoeda(total);
+      totalLiquidoEl.textContent = formatarMoeda(liquidoProfissional);
+      valorSalaoEl.textContent = `Salão (30%): ${formatarMoeda(parteSalao)}`;
       qtdEl.textContent = `${doDia.length} ${doDia.length === 1 ? "atendimento" : "atendimentos"}`;
 
       if (doDia.length === 0) {
@@ -612,6 +674,8 @@
       const pdfDataEl = document.getElementById("pdfData");
       const pdfLinhasEl = document.getElementById("pdfLinhas");
       const pdfTotalValorEl = document.getElementById("pdfTotalValor");
+      const pdfSalaoValorEl = document.getElementById("pdfSalaoValor");
+      const pdfLiquidoValorEl = document.getElementById("pdfLiquidoValor");
 
       pdfDataEl.textContent = `Data: ${formatarDataBR(dataISO)}`;
 
@@ -637,7 +701,12 @@
         }).join("");
       }
 
+      const parteSalao = total * PERC_EMPRESA;
+      const liquidoProfissional = total * PERC_PROFISSIONAL;
+
       pdfTotalValorEl.textContent = formatarMoeda(total);
+      pdfSalaoValorEl.textContent = formatarMoeda(parteSalao);
+      pdfLiquidoValorEl.textContent = formatarMoeda(liquidoProfissional);
       window.print();
     }
 
