@@ -223,6 +223,10 @@
       border-bottom: none;
     }
 
+    .item-info {
+      min-width: 0;
+    }
+
     .item-info strong {
       display: block;
       font-size: 1rem;
@@ -240,12 +244,15 @@
       font-size: 0.82rem;
       color: var(--primary-dark);
       font-style: italic;
+      word-break: break-word;
     }
 
     .item-right {
       display: flex;
-      align-items: center;
-      gap: 10px;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 6px;
+      flex-shrink: 0;
     }
 
     .item-price {
@@ -254,13 +261,29 @@
       white-space: nowrap;
     }
 
+    .item-actions {
+      display: flex;
+      gap: 6px;
+    }
+
+    .btn-edit {
+      border: 1px solid var(--primary);
+      background: #fdf3f7;
+      color: var(--primary-dark);
+      border-radius: 8px;
+      padding: 6px 10px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
     .btn-delete {
       border: none;
       background: #fdecec;
       color: var(--danger);
       border-radius: 8px;
       padding: 6px 10px;
-      font-size: 0.85rem;
+      font-size: 0.82rem;
       cursor: pointer;
     }
 
@@ -309,6 +332,64 @@
       font-size: 0.95rem;
       font-weight: 700;
       cursor: pointer;
+    }
+
+    /* Modal de Edição */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(45, 36, 40, 0.52);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 999;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-card {
+      width: 100%;
+      max-width: 440px;
+      background: var(--card);
+      border-radius: 18px;
+      padding: 18px;
+      border: 1px solid var(--border);
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.18);
+      max-height: 90vh;
+      overflow-y: auto;
+    }
+
+    .modal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 12px;
+    }
+
+    .modal-header h3 {
+      margin: 0;
+      font-size: 1.1rem;
+      color: var(--primary-dark);
+    }
+
+    .btn-close {
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      font-size: 1.4rem;
+      line-height: 1;
+      cursor: pointer;
+      padding: 2px 6px;
+    }
+
+    .modal-actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-top: 14px;
     }
 
     #relatorio-pdf {
@@ -496,6 +577,53 @@
     </div>
   </div>
 
+  <!-- Modal de Edição -->
+  <div class="modal-backdrop" id="modalEditar" role="dialog" aria-modal="true" aria-labelledby="tituloModalEditar">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3 id="tituloModalEditar">Editar atendimento</h3>
+        <button type="button" class="btn-close" id="btnFecharModal" aria-label="Fechar">&times;</button>
+      </div>
+
+      <div class="field">
+        <label for="editCliente">Nome da cliente</label>
+        <input type="text" id="editCliente" />
+      </div>
+
+      <div class="field">
+        <label for="editData">Data</label>
+        <input type="date" id="editData" />
+      </div>
+
+      <div class="field">
+        <label>Serviços (pode marcar vários)</label>
+        <div class="chips" id="editServicosChips">
+          <button type="button" class="chip" data-servico="Pé">Pé</button>
+          <button type="button" class="chip" data-servico="Mão">Mão</button>
+          <button type="button" class="chip" data-servico="Escovinha">Escovinha</button>
+          <button type="button" class="chip" data-servico="Progressiva">Progressiva</button>
+          <button type="button" class="chip" data-servico="Corte de cabelo">Corte de cabelo</button>
+          <button type="button" class="chip" data-servico="Outros">Outros</button>
+        </div>
+      </div>
+
+      <div class="field">
+        <label for="editValor">Valor total (R$)</label>
+        <input type="text" id="editValor" inputmode="decimal" />
+      </div>
+
+      <div class="field">
+        <label for="editObservacao">Observações (opcional)</label>
+        <input type="text" id="editObservacao" placeholder="Ex.: alergia a esmalte, preferência de formato" />
+      </div>
+
+      <div class="modal-actions">
+        <button type="button" class="btn-outline" id="btnCancelarEdicao">Cancelar</button>
+        <button type="button" class="btn-secondary" id="btnSalvarEdicao">Salvar alterações</button>
+      </div>
+    </div>
+  </div>
+
   <!-- Relatório exclusivo para impressão / PDF -->
   <section id="relatorio-pdf" aria-hidden="true">
     <div class="pdf-header">
@@ -545,7 +673,17 @@
     const totalLiquidoEl = document.getElementById("totalLiquido");
     const valorSalaoEl = document.getElementById("valorSalao");
     const qtdEl = document.getElementById("qtdAtendimentos");
-    const chips = document.querySelectorAll(".chip");
+    const chips = document.querySelectorAll("#servicosChips .chip");
+
+    const modalEditarEl = document.getElementById("modalEditar");
+    const editClienteEl = document.getElementById("editCliente");
+    const editDataEl = document.getElementById("editData");
+    const editValorEl = document.getElementById("editValor");
+    const editObservacaoEl = document.getElementById("editObservacao");
+    const editChips = document.querySelectorAll("#editServicosChips .chip");
+    const btnFecharModalEl = document.getElementById("btnFecharModal");
+    const btnCancelarEdicaoEl = document.getElementById("btnCancelarEdicao");
+    const btnSalvarEdicaoEl = document.getElementById("btnSalvarEdicao");
 
     const btnExportarEl = document.getElementById("btnExportar");
     const btnImportarEl = document.getElementById("btnImportar");
@@ -553,6 +691,8 @@
     const inputImportarEl = document.getElementById("inputImportar");
 
     let servicosSelecionados = ["Pé"];
+    let editServicosSelecionados = [];
+    let idEmEdicao = null;
 
     function hojeISO() {
       const agora = new Date();
@@ -647,11 +787,50 @@
             </div>
             <div class="item-right">
               <span class="item-price">${formatarMoeda(Number(item.valor) || 0)}</span>
-              <button class="btn-delete" onclick="excluir(${item.id})">Excluir</button>
+              <div class="item-actions">
+                <button type="button" class="btn-edit" onclick="abrirEdicao(${item.id})">Editar</button>
+                <button type="button" class="btn-delete" onclick="excluir(${item.id})">Excluir</button>
+              </div>
             </div>
           </div>
         `;
       }).join("");
+    }
+
+    function abrirEdicao(id) {
+      const todos = carregarAtendimentos();
+      const item = todos.find(registro => registro.id === id);
+      if (!item) return;
+
+      idEmEdicao = id;
+      editClienteEl.value = item.cliente || "";
+      editDataEl.value = item.data || hojeISO();
+      editValorEl.value = Number(item.valor || 0).toLocaleString("pt-BR", {
+        minimumFractionDigits: 2,
+        maximumFractionDigits: 2
+      });
+      editObservacaoEl.value = item.observacao || "";
+
+      const listaServicos = Array.isArray(item.servicos)
+        ? item.servicos
+        : String(item.servico || "")
+            .split(",")
+            .map(s => s.trim())
+            .filter(Boolean);
+
+      editServicosSelecionados = [...listaServicos];
+      editChips.forEach(chip => {
+        chip.classList.toggle("active", editServicosSelecionados.includes(chip.dataset.servico));
+      });
+
+      modalEditarEl.classList.add("open");
+      editClienteEl.focus();
+    }
+
+    function fecharEdicao() {
+      idEmEdicao = null;
+      editServicosSelecionados = [];
+      modalEditarEl.classList.remove("open");
     }
 
     function excluir(id) {
@@ -756,6 +935,21 @@
       });
     });
 
+    editChips.forEach(chip => {
+      chip.addEventListener("click", () => {
+        const servico = chip.dataset.servico;
+        chip.classList.toggle("active");
+
+        if (chip.classList.contains("active")) {
+          if (!editServicosSelecionados.includes(servico)) {
+            editServicosSelecionados.push(servico);
+          }
+        } else {
+          editServicosSelecionados = editServicosSelecionados.filter(s => s !== servico);
+        }
+      });
+    });
+
     btnSalvarEl.addEventListener("click", () => {
       const cliente = clienteEl.value.trim();
       const valor = parseValorBR(valorEl.value);
@@ -801,6 +995,57 @@
 
       clienteEl.focus();
       renderizar();
+    });
+
+    btnSalvarEdicaoEl.addEventListener("click", () => {
+      if (idEmEdicao === null) return;
+
+      const cliente = editClienteEl.value.trim();
+      const data = editDataEl.value || hojeISO();
+      const valor = parseValorBR(editValorEl.value);
+      const observacao = editObservacaoEl.value.trim();
+
+      if (!cliente) {
+        alert("Digite o nome da cliente.");
+        editClienteEl.focus();
+        return;
+      }
+
+      if (editServicosSelecionados.length === 0) {
+        alert("Selecione pelo menos um serviço.");
+        return;
+      }
+
+      if (!Number.isFinite(valor) || valor <= 0) {
+        alert("Digite um valor válido.");
+        editValorEl.focus();
+        return;
+      }
+
+      const todos = carregarAtendimentos().map(item => {
+        if (item.id !== idEmEdicao) return item;
+        return {
+          ...item,
+          cliente,
+          data,
+          servico: editServicosSelecionados.join(", "),
+          observacao,
+          valor
+        };
+      });
+
+      salvarAtendimentos(todos);
+      if (dataFiltroEl.value !== data) {
+        dataFiltroEl.value = data;
+      }
+      fecharEdicao();
+      renderizar();
+    });
+
+    btnFecharModalEl.addEventListener("click", fecharEdicao);
+    btnCancelarEdicaoEl.addEventListener("click", fecharEdicao);
+    modalEditarEl.addEventListener("click", (e) => {
+      if (e.target === modalEditarEl) fecharEdicao();
     });
 
     btnExportarEl.addEventListener("click", exportarBackup);
