@@ -136,7 +136,6 @@
       font-weight: 600;
     }
 
-    /* Resumo Semanal e Mensal */
     .period-header {
       display: flex;
       justify-content: space-between;
@@ -548,7 +547,6 @@
       cursor: pointer;
     }
 
-    /* Modal de Edição */
     .modal-backdrop {
       position: fixed;
       inset: 0;
@@ -717,6 +715,61 @@
         font-weight: 700;
         color: #9e4163;
         margin-top: 6px;
+      }
+
+      .pdf-periodo-box {
+        margin-top: 16px;
+        padding: 12px;
+        border: 1px solid #d9c8d0;
+        border-radius: 8px;
+        background: #fdf8fa;
+      }
+
+      .pdf-periodo-titulo {
+        font-size: 11.5pt;
+        font-weight: 700;
+        color: #9e4163;
+        margin-bottom: 4px;
+      }
+
+      .pdf-periodo-intervalo {
+        font-size: 9.5pt;
+        color: #555;
+        margin-bottom: 10px;
+      }
+
+      .pdf-periodo-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 8px;
+      }
+
+      .pdf-periodo-item {
+        background: #fff;
+        border: 1px solid #eadfe4;
+        border-radius: 6px;
+        padding: 8px;
+      }
+
+      .pdf-periodo-label {
+        font-size: 8.5pt;
+        color: #666;
+        display: block;
+      }
+
+      .pdf-periodo-valor {
+        font-size: 11pt;
+        font-weight: 700;
+        color: #221b1e;
+        margin-top: 2px;
+        display: block;
+      }
+
+      .pdf-periodo-meta {
+        font-size: 8.5pt;
+        color: #666;
+        margin-top: 2px;
+        display: block;
       }
     }
   </style>
@@ -942,6 +995,28 @@
         <strong id="pdfLiquidoValor">R$ 0,00</strong>
       </div>
     </div>
+
+    <div class="pdf-periodo-box">
+      <div class="pdf-periodo-titulo" id="pdfPeriodoTitulo">Resumo semanal</div>
+      <div class="pdf-periodo-intervalo" id="pdfPeriodoIntervalo"></div>
+      <div class="pdf-periodo-grid">
+        <div class="pdf-periodo-item">
+          <span class="pdf-periodo-label">Bruto do período</span>
+          <span class="pdf-periodo-valor" id="pdfPeriodoBruto">R$ 0,00</span>
+          <span class="pdf-periodo-meta" id="pdfPeriodoQtd">0 atendimentos</span>
+        </div>
+        <div class="pdf-periodo-item">
+          <span class="pdf-periodo-label">Líquido (70%)</span>
+          <span class="pdf-periodo-valor" id="pdfPeriodoLiquido">R$ 0,00</span>
+          <span class="pdf-periodo-meta" id="pdfPeriodoSalao">Salão (30%): R$ 0,00</span>
+        </div>
+        <div class="pdf-periodo-item">
+          <span class="pdf-periodo-label">Média por dia atendido</span>
+          <span class="pdf-periodo-valor" id="pdfPeriodoMediaDia">R$ 0,00</span>
+          <span class="pdf-periodo-meta" id="pdfPeriodoDiasAtivos">0 dias com movimento</span>
+        </div>
+      </div>
+    </div>
   </section>
 
   <script>
@@ -1054,15 +1129,15 @@
       }
 
       // Semana de trabalho: Terça (2) a Sábado (6)
-      const diaSemana = base.getDay(); // 0=Dom, 1=Seg, 2=Ter, 3=Qua, 4=Qui, 5=Sex, 6=Sáb
+      const diaSemana = base.getDay();
       let diffTerca;
 
       if (diaSemana === 0) {
-        diffTerca = -5; // Domingo -> terça da semana que acabou no sábado
+        diffTerca = -5;
       } else if (diaSemana === 1) {
-        diffTerca = 1;  // Segunda -> próxima terça
+        diffTerca = 1;
       } else {
-        diffTerca = 2 - diaSemana; // Ter..Sáb -> terça da mesma semana
+        diffTerca = 2 - diaSemana;
       }
 
       const inicio = new Date(base.getFullYear(), base.getMonth(), base.getDate() + diffTerca);
@@ -1247,8 +1322,8 @@
       return { valor: Number(item.valor) || 0, detalhado: false };
     }
 
-    function renderizarResumoPeriodo(dataSelecionada) {
-      const infoPeriodo = obterIntervaloPeriodo(dataSelecionada, periodoAtivo);
+    function calcularDadosPeriodo(dataSelecionada, tipo) {
+      const infoPeriodo = obterIntervaloPeriodo(dataSelecionada, tipo);
       const todos = carregarAtendimentos();
 
       const noPeriodo = todos.filter(item => {
@@ -1269,19 +1344,32 @@
       const liquido = bruto * PERC_PROFISSIONAL;
       const mediaDia = diasAtivos.size > 0 ? bruto / diasAtivos.size : 0;
 
-      tituloPeriodoEl.textContent = periodoAtivo === "mensal"
-        ? "Resumo mensal"
-        : "Resumo semanal";
+      return {
+        tipo,
+        titulo: tipo === "mensal" ? "Resumo mensal" : "Resumo semanal",
+        intervalo: infoPeriodo.descricao,
+        quantidade: noPeriodo.length,
+        diasAtivos: diasAtivos.size,
+        bruto,
+        salao,
+        liquido,
+        mediaDia
+      };
+    }
 
+    function renderizarResumoPeriodo(dataSelecionada) {
+      const dados = calcularDadosPeriodo(dataSelecionada, periodoAtivo);
       const sufixoFiltro = filtroServicoAtivo === "Todos" ? "" : ` · Filtro: ${filtroServicoAtivo}`;
-      intervaloPeriodoEl.textContent = `${infoPeriodo.descricao}${sufixoFiltro}`;
 
-      periodoBrutoEl.textContent = formatarMoeda(bruto);
-      periodoQtdEl.textContent = `${noPeriodo.length} ${noPeriodo.length === 1 ? "atendimento" : "atendimentos"}`;
-      periodoLiquidoEl.textContent = formatarMoeda(liquido);
-      periodoSalaoEl.textContent = `Salão (30%): ${formatarMoeda(salao)}`;
-      periodoMediaDiaEl.textContent = formatarMoeda(mediaDia);
-      periodoDiasAtivosEl.textContent = `${diasAtivos.size} ${diasAtivos.size === 1 ? "dia com movimento" : "dias com movimento"}`;
+      tituloPeriodoEl.textContent = dados.titulo;
+      intervaloPeriodoEl.textContent = `${dados.intervalo}${sufixoFiltro}`;
+
+      periodoBrutoEl.textContent = formatarMoeda(dados.bruto);
+      periodoQtdEl.textContent = `${dados.quantidade} ${dados.quantidade === 1 ? "atendimento" : "atendimentos"}`;
+      periodoLiquidoEl.textContent = formatarMoeda(dados.liquido);
+      periodoSalaoEl.textContent = `Salão (30%): ${formatarMoeda(dados.salao)}`;
+      periodoMediaDiaEl.textContent = formatarMoeda(dados.mediaDia);
+      periodoDiasAtivosEl.textContent = `${dados.diasAtivos} ${dados.diasAtivos === 1 ? "dia com movimento" : "dias com movimento"}`;
     }
 
     function renderizar() {
@@ -1462,6 +1550,7 @@
     function exportarPDF() {
       const dataISO = dataFiltroEl.value || hojeISO();
       const doDia = obterAtendimentosFiltrados(dataISO);
+      const dadosPeriodo = calcularDadosPeriodo(dataISO, periodoAtivo);
 
       const pdfDataEl = document.getElementById("pdfData");
       const pdfLinhasEl = document.getElementById("pdfLinhas");
@@ -1469,6 +1558,15 @@
       const pdfTotalValorEl = document.getElementById("pdfTotalValor");
       const pdfSalaoValorEl = document.getElementById("pdfSalaoValor");
       const pdfLiquidoValorEl = document.getElementById("pdfLiquidoValor");
+
+      const pdfPeriodoTituloEl = document.getElementById("pdfPeriodoTitulo");
+      const pdfPeriodoIntervaloEl = document.getElementById("pdfPeriodoIntervalo");
+      const pdfPeriodoBrutoEl = document.getElementById("pdfPeriodoBruto");
+      const pdfPeriodoQtdEl = document.getElementById("pdfPeriodoQtd");
+      const pdfPeriodoLiquidoEl = document.getElementById("pdfPeriodoLiquido");
+      const pdfPeriodoSalaoEl = document.getElementById("pdfPeriodoSalao");
+      const pdfPeriodoMediaDiaEl = document.getElementById("pdfPeriodoMediaDia");
+      const pdfPeriodoDiasAtivosEl = document.getElementById("pdfPeriodoDiasAtivos");
 
       pdfDataEl.textContent = filtroServicoAtivo === "Todos"
         ? `Data: ${formatarDataBR(dataISO)}`
@@ -1518,6 +1616,17 @@
       pdfTotalValorEl.textContent = formatarMoeda(total);
       pdfSalaoValorEl.textContent = formatarMoeda(parteSalao);
       pdfLiquidoValorEl.textContent = formatarMoeda(liquidoProfissional);
+
+      const sufixoFiltro = filtroServicoAtivo === "Todos" ? "" : ` · Filtro: ${filtroServicoAtivo}`;
+      pdfPeriodoTituloEl.textContent = dadosPeriodo.titulo;
+      pdfPeriodoIntervaloEl.textContent = `${dadosPeriodo.intervalo}${sufixoFiltro}`;
+      pdfPeriodoBrutoEl.textContent = formatarMoeda(dadosPeriodo.bruto);
+      pdfPeriodoQtdEl.textContent = `${dadosPeriodo.quantidade} ${dadosPeriodo.quantidade === 1 ? "atendimento" : "atendimentos"}`;
+      pdfPeriodoLiquidoEl.textContent = formatarMoeda(dadosPeriodo.liquido);
+      pdfPeriodoSalaoEl.textContent = `Salão (30%): ${formatarMoeda(dadosPeriodo.salao)}`;
+      pdfPeriodoMediaDiaEl.textContent = formatarMoeda(dadosPeriodo.mediaDia);
+      pdfPeriodoDiasAtivosEl.textContent = `${dadosPeriodo.diasAtivos} ${dadosPeriodo.diasAtivos === 1 ? "dia com movimento" : "dias com movimento"}`;
+
       window.print();
     }
 
