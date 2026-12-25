@@ -609,6 +609,10 @@
       overflow-y: auto;
     }
 
+    .modal-pdf-card {
+      max-width: 520px;
+    }
+
     .modal-header {
       display: flex;
       justify-content: space-between;
@@ -639,6 +643,127 @@
       margin-top: 14px;
     }
 
+    .pdf-preview-body {
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px;
+      background: #fff;
+      color: #221b1e;
+      font-size: 0.92rem;
+    }
+
+    .pdf-preview-body .pdf-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      border-bottom: 2px solid var(--primary);
+      padding-bottom: 8px;
+      margin-bottom: 12px;
+      gap: 8px;
+    }
+
+    .pdf-preview-body .pdf-header h1 {
+      margin: 0;
+      font-size: 1.2rem;
+      color: var(--primary-dark);
+    }
+
+    .pdf-preview-body .pdf-tabela {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.86rem;
+    }
+
+    .pdf-preview-body .pdf-tabela th,
+    .pdf-preview-body .pdf-tabela td {
+      border-bottom: 1px solid var(--border);
+      padding: 7px 5px;
+      text-align: left;
+      vertical-align: top;
+    }
+
+    .pdf-preview-body .pdf-col-valor {
+      text-align: right;
+      white-space: nowrap;
+    }
+
+    .pdf-preview-body .pdf-sub,
+    .pdf-preview-body .pdf-obs {
+      display: block;
+      font-size: 0.78rem;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    .pdf-preview-body .pdf-obs {
+      font-style: italic;
+    }
+
+    .pdf-preview-body .pdf-resumo {
+      margin-top: 12px;
+      padding-top: 10px;
+      border-top: 2px solid #221b1e;
+    }
+
+    .pdf-preview-body .pdf-linha-resumo,
+    .pdf-preview-body .pdf-linha-sub {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 5px;
+      gap: 8px;
+    }
+
+    .pdf-preview-body .pdf-linha-destaque {
+      font-weight: 700;
+      color: var(--primary-dark);
+    }
+
+    .pdf-preview-body .pdf-periodo-box {
+      margin-top: 12px;
+      padding: 10px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      background: #fdf8fa;
+    }
+
+    .pdf-preview-body .pdf-periodo-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 6px;
+      margin-top: 8px;
+    }
+
+    .pdf-preview-body .pdf-periodo-item {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 8px;
+    }
+
+    .pdf-preview-body .pdf-periodo-label,
+    .pdf-preview-body .pdf-periodo-meta {
+      display: block;
+      font-size: 0.76rem;
+      color: var(--muted);
+    }
+
+    .pdf-preview-body .pdf-periodo-valor {
+      display: block;
+      font-weight: 700;
+      margin-top: 2px;
+    }
+
+    .modal-pdf-actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-top: 12px;
+    }
+
+    .modal-pdf-actions .btn-primary {
+      grid-column: 1 / -1;
+    }
+
     #relatorio-pdf {
       display: none;
     }
@@ -652,6 +777,10 @@
       body {
         background: #fff !important;
         padding: 0 !important;
+      }
+
+      .modal-backdrop {
+        display: none !important;
       }
 
       body > *:not(#relatorio-pdf) {
@@ -825,9 +954,9 @@
           <div class="total-value" id="totalDia">R$ 0,00</div>
         </div>
         <div class="summary-box">
-          <div class="total-label">Total com desconto dos 30%</div>
+          <div class="total-label">Parte da profissional</div>
           <div class="total-value" id="totalLiquido">R$ 0,00</div>
-          <div class="sub-commission" id="valorSalao">Salão (30%): R$ 0,00</div>
+          <div class="sub-commission" id="valorSalao">Salão: R$ 0,00</div>
         </div>
       </div>
       <div class="filter-note" id="notaFiltro"></div>
@@ -868,9 +997,9 @@
             <div class="metric-meta" id="periodoQtd">0 atendimentos</div>
           </div>
           <div class="metric-box">
-            <div class="metric-label">Líquido (70%)</div>
+            <div class="metric-label">Parte da profissional</div>
             <div class="metric-value" id="periodoLiquido">R$ 0,00</div>
-            <div class="metric-meta" id="periodoSalao">Salão (30%): R$ 0,00</div>
+            <div class="metric-meta" id="periodoSalao">Salão: R$ 0,00</div>
           </div>
           <div class="metric-box span-2">
             <div>
@@ -896,7 +1025,9 @@
           <button type="button" class="chip active" data-servico="Pé">Pé</button>
           <button type="button" class="chip" data-servico="Mão">Mão</button>
           <button type="button" class="chip" data-servico="Escovinha">Escovinha</button>
+          <button type="button" class="chip" data-servico="Escova compartilhada">Escova compartilhada</button>
           <button type="button" class="chip" data-servico="Progressiva">Progressiva</button>
+          <button type="button" class="chip" data-servico="Progressiva compartilhada">Progressiva compartilhada</button>
           <button type="button" class="chip" data-servico="Corte de cabelo">Corte de cabelo</button>
           <button type="button" class="chip" data-servico="Outros">Outros</button>
         </div>
@@ -937,8 +1068,11 @@
         <button type="button" class="filter-chip active" data-filtro="Todos">Todos</button>
         <button type="button" class="filter-chip" data-filtro="Pé">Pé</button>
         <button type="button" class="filter-chip" data-filtro="Mão">Mão</button>
+        <button type="button" class="filter-chip" data-filtro="Pé e mão">Pé e mão</button>
         <button type="button" class="filter-chip" data-filtro="Escovinha">Escovinha</button>
+        <button type="button" class="filter-chip" data-filtro="Escova compartilhada">Escova compartilhada</button>
         <button type="button" class="filter-chip" data-filtro="Progressiva">Progressiva</button>
+        <button type="button" class="filter-chip" data-filtro="Progressiva compartilhada">Progressiva compartilhada</button>
         <button type="button" class="filter-chip" data-filtro="Corte de cabelo">Corte de cabelo</button>
         <button type="button" class="filter-chip" data-filtro="Outros">Outros</button>
       </div>
@@ -978,7 +1112,9 @@
           <button type="button" class="chip" data-servico="Pé">Pé</button>
           <button type="button" class="chip" data-servico="Mão">Mão</button>
           <button type="button" class="chip" data-servico="Escovinha">Escovinha</button>
+          <button type="button" class="chip" data-servico="Escova compartilhada">Escova compartilhada</button>
           <button type="button" class="chip" data-servico="Progressiva">Progressiva</button>
+          <button type="button" class="chip" data-servico="Progressiva compartilhada">Progressiva compartilhada</button>
           <button type="button" class="chip" data-servico="Corte de cabelo">Corte de cabelo</button>
           <button type="button" class="chip" data-servico="Outros">Outros</button>
         </div>
@@ -1013,6 +1149,24 @@
     </div>
   </div>
 
+  <!-- Modal de Pré-visualização do Relatório / PDF (compatível com iOS) -->
+  <div class="modal-backdrop" id="modalPDF" role="dialog" aria-modal="true" aria-labelledby="tituloModalPDF">
+    <div class="modal-card modal-pdf-card">
+      <div class="modal-header">
+        <h3 id="tituloModalPDF">Relatório para PDF</h3>
+        <button type="button" class="btn-close" id="btnFecharModalPDF" aria-label="Fechar">&times;</button>
+      </div>
+
+      <div class="pdf-preview-body" id="conteudoModalPDF"></div>
+
+      <div class="modal-pdf-actions">
+        <button type="button" class="btn-primary" id="btnImprimirModalPDF">Imprimir / Salvar PDF</button>
+        <button type="button" class="btn-outline" id="btnCopiarResumoPDF">Copiar resumo</button>
+        <button type="button" class="btn-secondary" id="btnFecharPDFRodape">Fechar</button>
+      </div>
+    </div>
+  </div>
+
   <!-- Relatório exclusivo para impressão / PDF -->
   <section id="relatorio-pdf" aria-hidden="true">
     <div class="pdf-header">
@@ -1037,11 +1191,11 @@
         <strong id="pdfTotalValor">R$ 0,00</strong>
       </div>
       <div class="pdf-linha-sub">
-        <span>Desconto empresa / salão (30%)</span>
+        <span>Parte do salão</span>
         <span id="pdfSalaoValor">R$ 0,00</span>
       </div>
       <div class="pdf-linha-resumo pdf-linha-destaque">
-        <span>Total com desconto dos 30%</span>
+        <span>Parte da profissional</span>
         <strong id="pdfLiquidoValor">R$ 0,00</strong>
       </div>
     </div>
@@ -1056,9 +1210,9 @@
           <span class="pdf-periodo-meta" id="pdfPeriodoQtd">0 atendimentos</span>
         </div>
         <div class="pdf-periodo-item">
-          <span class="pdf-periodo-label">Líquido (70%)</span>
+          <span class="pdf-periodo-label">Parte da profissional</span>
           <span class="pdf-periodo-valor" id="pdfPeriodoLiquido">R$ 0,00</span>
-          <span class="pdf-periodo-meta" id="pdfPeriodoSalao">Salão (30%): R$ 0,00</span>
+          <span class="pdf-periodo-meta" id="pdfPeriodoSalao">Salão: R$ 0,00</span>
         </div>
         <div class="pdf-periodo-item">
           <span class="pdf-periodo-label">Média por dia atendido</span>
@@ -1072,8 +1226,17 @@
   <script>
     const STORAGE_KEY = "meu_salao_atendimentos_v1";
     const COLLAPSE_KEY = "meu_salao_resumo_recolhido_v1";
-    const PERC_EMPRESA = 0.30;
-    const PERC_PROFISSIONAL = 0.70;
+
+    const REGRAS_SERVICO = {
+      "Pé": { prof: 0.70, salao: 0.30 },
+      "Mão": { prof: 0.70, salao: 0.30 },
+      "Corte de cabelo": { prof: 0.70, salao: 0.30 },
+      "Outros": { prof: 0.70, salao: 0.30 },
+      "Escovinha": { prof: 0.50, salao: 0.50 },
+      "Progressiva": { prof: 0.50, salao: 0.50 },
+      "Escova compartilhada": { prof: 0.25, salao: 0.50 },
+      "Progressiva compartilhada": { prof: 0.25, salao: 0.50 }
+    };
 
     const dataFiltroEl = document.getElementById("dataFiltro");
     const clienteEl = document.getElementById("cliente");
@@ -1123,6 +1286,13 @@
     const btnCancelarEdicaoEl = document.getElementById("btnCancelarEdicao");
     const btnSalvarEdicaoEl = document.getElementById("btnSalvarEdicao");
 
+    const modalPDFEl = document.getElementById("modalPDF");
+    const conteudoModalPDFEl = document.getElementById("conteudoModalPDF");
+    const btnFecharModalPDFEl = document.getElementById("btnFecharModalPDF");
+    const btnFecharPDFRodapeEl = document.getElementById("btnFecharPDFRodape");
+    const btnImprimirModalPDFEl = document.getElementById("btnImprimirModalPDF");
+    const btnCopiarResumoPDFEl = document.getElementById("btnCopiarResumoPDF");
+
     const btnExportarEl = document.getElementById("btnExportar");
     const btnImportarEl = document.getElementById("btnImportar");
     const btnExportarPDFEl = document.getElementById("btnExportarPDF");
@@ -1141,6 +1311,7 @@
     let valoresDetalheEdit = {};
     let detalheAbertoEdit = false;
     let idEmEdicao = null;
+    let textoResumoAtualPDF = "";
 
     function aplicarEstadoRecolhimento() {
       corpoPeriodoEl.classList.toggle("collapsed", resumoRecolhido);
@@ -1189,7 +1360,6 @@
         };
       }
 
-      // Semana de trabalho: Terça (2) a Sábado (6)
       const diaSemana = base.getDay();
       let diffTerca;
 
@@ -1297,6 +1467,87 @@
       return Object.values(det).reduce((acc, v) => acc + (Number(v) || 0), 0);
     }
 
+    function regraDeServico(servico) {
+      return REGRAS_SERVICO[servico] || { prof: 0.70, salao: 0.30 };
+    }
+
+    function calcularDivisaoItem(item, filtro = "Todos") {
+      const servicosArr = obterServicosItem(item);
+      const det = obterDetalheValido(item);
+
+      if (filtro === "Pé e mão") {
+        const valor = Number(item.valor) || 0;
+        if (det) {
+          let prof = 0;
+          let salao = 0;
+          for (const [srv, v] of Object.entries(det)) {
+            const regra = regraDeServico(srv);
+            prof += Number(v) * regra.prof;
+            salao += Number(v) * regra.salao;
+          }
+          return { valor, prof, salao, detalhado: true };
+        }
+        const menorProf = servicosArr.length
+          ? Math.min(...servicosArr.map(s => regraDeServico(s).prof))
+          : 0.70;
+        const regraBase = regraDeServico(
+          Object.keys(REGRAS_SERVICO).find(k => REGRAS_SERVICO[k].prof === menorProf) || "Pé"
+        );
+        return {
+          valor,
+          prof: valor * regraBase.prof,
+          salao: valor * regraBase.salao,
+          detalhado: false
+        };
+      }
+
+      if (filtro !== "Todos") {
+        const temDetalheFiltro = det && Number.isFinite(Number(det[filtro])) && Number(det[filtro]) > 0;
+        const valor = temDetalheFiltro ? Number(det[filtro]) : (Number(item.valor) || 0);
+        const regra = regraDeServico(filtro);
+        return {
+          valor,
+          prof: valor * regra.prof,
+          salao: valor * regra.salao,
+          detalhado: Boolean(temDetalheFiltro)
+        };
+      }
+
+      const valorTotal = Number(item.valor) || 0;
+      if (det) {
+        let prof = 0;
+        let salao = 0;
+        let somaDet = 0;
+        for (const [srv, v] of Object.entries(det)) {
+          const num = Number(v) || 0;
+          const regra = regraDeServico(srv);
+          prof += num * regra.prof;
+          salao += num * regra.salao;
+          somaDet += num;
+        }
+        if (valorTotal > somaDet && somaDet > 0) {
+          const extra = valorTotal - somaDet;
+          prof += extra * 0.70;
+          salao += extra * 0.30;
+        }
+        return { valor: valorTotal, prof, salao, detalhado: true };
+      }
+
+      const menorProf = servicosArr.length
+        ? Math.min(...servicosArr.map(s => regraDeServico(s).prof))
+        : 0.70;
+      const regraBase = regraDeServico(
+        Object.keys(REGRAS_SERVICO).find(k => REGRAS_SERVICO[k].prof === menorProf) || "Pé"
+      );
+
+      return {
+        valor: valorTotal,
+        prof: valorTotal * regraBase.prof,
+        salao: valorTotal * regraBase.salao,
+        detalhado: false
+      };
+    }
+
     function renderizarCaixaDetalhe(gridEl, somaEl, servicosArr, mapaValores, onChangeMap) {
       if (servicosArr.length === 0) {
         gridEl.innerHTML = `<div class="empty" style="grid-column: 1 / -1; padding: 6px 0;">Selecione ao menos um serviço.</div>`;
@@ -1365,7 +1616,11 @@
 
     function itemContemServico(item, servicoAlvo) {
       if (servicoAlvo === "Todos") return true;
-      return obterServicosItem(item).includes(servicoAlvo);
+      const servicos = obterServicosItem(item);
+      if (servicoAlvo === "Pé e mão") {
+        return servicos.includes("Pé") && servicos.includes("Mão");
+      }
+      return servicos.includes(servicoAlvo);
     }
 
     function obterAtendimentosFiltrados(dataISO) {
@@ -1373,14 +1628,7 @@
     }
 
     function valorDoItemNoFiltro(item, filtro) {
-      if (filtro === "Todos") {
-        return { valor: Number(item.valor) || 0, detalhado: false };
-      }
-      const det = obterDetalheValido(item);
-      if (det && Number.isFinite(Number(det[filtro])) && Number(det[filtro]) > 0) {
-        return { valor: Number(det[filtro]), detalhado: true };
-      }
-      return { valor: Number(item.valor) || 0, detalhado: false };
+      return calcularDivisaoItem(item, filtro);
     }
 
     function calcularDadosPeriodo(dataSelecionada, tipo) {
@@ -1394,15 +1642,18 @@
       });
 
       let bruto = 0;
+      let liquido = 0;
+      let salao = 0;
       const diasAtivos = new Set();
 
       noPeriodo.forEach(item => {
-        bruto += valorDoItemNoFiltro(item, filtroServicoAtivo).valor;
+        const div = calcularDivisaoItem(item, filtroServicoAtivo);
+        bruto += div.valor;
+        liquido += div.prof;
+        salao += div.salao;
         diasAtivos.add(item.data);
       });
 
-      const salao = bruto * PERC_EMPRESA;
-      const liquido = bruto * PERC_PROFISSIONAL;
       const mediaDia = diasAtivos.size > 0 ? bruto / diasAtivos.size : 0;
 
       return {
@@ -1428,7 +1679,7 @@
       periodoBrutoEl.textContent = formatarMoeda(dados.bruto);
       periodoQtdEl.textContent = `${dados.quantidade} ${dados.quantidade === 1 ? "atendimento" : "atendimentos"}`;
       periodoLiquidoEl.textContent = formatarMoeda(dados.liquido);
-      periodoSalaoEl.textContent = `Salão (30%): ${formatarMoeda(dados.salao)}`;
+      periodoSalaoEl.textContent = `Salão: ${formatarMoeda(dados.salao)}`;
       periodoMediaDiaEl.textContent = formatarMoeda(dados.mediaDia);
       periodoDiasAtivosEl.textContent = `${dados.diasAtivos} ${dados.diasAtivos === 1 ? "dia com movimento" : "dias com movimento"}`;
     }
@@ -1438,27 +1689,28 @@
       const doDia = obterAtendimentosFiltrados(dataSelecionada);
 
       let total = 0;
+      let liquidoProfissional = 0;
+      let parteSalao = 0;
       let algumSemDetalheNoFiltro = false;
       let algumComDetalheNoFiltro = false;
 
       doDia.forEach(item => {
         const info = valorDoItemNoFiltro(item, filtroServicoAtivo);
         total += info.valor;
-        if (filtroServicoAtivo !== "Todos") {
+        liquidoProfissional += info.prof;
+        parteSalao += info.salao;
+        if (filtroServicoAtivo !== "Todos" && filtroServicoAtivo !== "Pé e mão") {
           if (info.detalhado) algumComDetalheNoFiltro = true;
           else algumSemDetalheNoFiltro = true;
         }
       });
-
-      const parteSalao = total * PERC_EMPRESA;
-      const liquidoProfissional = total * PERC_PROFISSIONAL;
 
       labelTotalEl.textContent = filtroServicoAtivo === "Todos"
         ? "Total do dia"
         : `Total (${filtroServicoAtivo})`;
       totalDiaEl.textContent = formatarMoeda(total);
       totalLiquidoEl.textContent = formatarMoeda(liquidoProfissional);
-      valorSalaoEl.textContent = `Salão (30%): ${formatarMoeda(parteSalao)}`;
+      valorSalaoEl.textContent = `Salão: ${formatarMoeda(parteSalao)}`;
       qtdEl.textContent = `${doDia.length} ${doDia.length === 1 ? "atendimento" : "atendimentos"}`;
 
       if (filtroServicoAtivo === "Todos") {
@@ -1467,15 +1719,18 @@
       } else if (doDia.length === 0) {
         notaFiltroEl.classList.add("visible");
         notaFiltroEl.textContent = `Filtro: ${filtroServicoAtivo} · Nenhum atendimento encontrado.`;
+      } else if (filtroServicoAtivo === "Pé e mão") {
+        notaFiltroEl.classList.add("visible");
+        notaFiltroEl.textContent = `Filtro: Pé e mão · Atendimentos que incluem Pé e Mão.`;
       } else if (algumSemDetalheNoFiltro && algumComDetalheNoFiltro) {
         notaFiltroEl.classList.add("visible");
-        notaFiltroEl.textContent = `Filtro: ${filtroServicoAtivo} · Mistura de preço detalhado e total de combo (sem rateio automático).`;
+        notaFiltroEl.textContent = `Filtro: ${filtroServicoAtivo} · Mistura de preço detalhado e total de combo.`;
       } else if (algumSemDetalheNoFiltro) {
         notaFiltroEl.classList.add("visible");
-        notaFiltroEl.textContent = `Filtro: ${filtroServicoAtivo} (inclui combos) · Valores sem detalhamento entram pelo total do atendimento.`;
+        notaFiltroEl.textContent = `Filtro: ${filtroServicoAtivo} · Valores sem detalhamento entram pelo total do atendimento.`;
       } else {
         notaFiltroEl.classList.add("visible");
-        notaFiltroEl.textContent = `Filtro: ${filtroServicoAtivo} · Somando apenas o valor detalhado de ${filtroServicoAtivo}.`;
+        notaFiltroEl.textContent = `Filtro: ${filtroServicoAtivo} · Somando o valor detalhado de ${filtroServicoAtivo}.`;
       }
 
       renderizarResumoPeriodo(dataSelecionada);
@@ -1511,7 +1766,7 @@
             </div>
             <div class="item-right">
               <span class="item-price">${formatarMoeda(infoFiltro.valor)}</span>
-              ${filtroServicoAtivo !== "Todos" && infoFiltro.detalhado
+              ${filtroServicoAtivo !== "Todos" && filtroServicoAtivo !== "Pé e mão" && infoFiltro.detalhado
                 ? `<span class="item-subprice">Total: ${formatarMoeda(Number(item.valor) || 0)}</span>`
                 : ""}
               <div class="item-actions">
@@ -1608,6 +1863,29 @@
       leitor.readAsText(arquivo);
     }
 
+    function fecharModalPDF() {
+      modalPDFEl.classList.remove("open");
+    }
+
+    function montarResumoTexto(dataISO, doDia, dadosPeriodo, total, parteSalao, liquidoProfissional) {
+      const linhas = doDia.map(item => {
+        const infoFiltro = valorDoItemNoFiltro(item, filtroServicoAtivo);
+        const servicosTexto = obterServicosItem(item).join(", ") || item.servico || "";
+        const obs = String(item.observacao || "").trim();
+        return `- ${item.cliente} (${servicosTexto}): ${formatarMoeda(infoFiltro.valor)}${obs ? ` [Obs: ${obs}]` : ""}`;
+      });
+
+      return [
+        `Meu Salão - ${formatarDataBR(dataISO)}`,
+        filtroServicoAtivo === "Todos" ? "" : `Filtro: ${filtroServicoAtivo}`,
+        linhas.length ? linhas.join("\n") : "Nenhum atendimento nessa data.",
+        `Total do dia: ${formatarMoeda(total)}`,
+        `Salão: ${formatarMoeda(parteSalao)}`,
+        `Profissional: ${formatarMoeda(liquidoProfissional)}`,
+        `${dadosPeriodo.titulo} (${dadosPeriodo.intervalo}): Bruto ${formatarMoeda(dadosPeriodo.bruto)} | Profissional ${formatarMoeda(dadosPeriodo.liquido)}`
+      ].filter(Boolean).join("\n");
+    }
+
     function exportarPDF() {
       const dataISO = dataFiltroEl.value || hojeISO();
       const doDia = obterAtendimentosFiltrados(dataISO);
@@ -1638,6 +1916,8 @@
         : `Total (${filtroServicoAtivo})`;
 
       let total = 0;
+      let parteSalao = 0;
+      let liquidoProfissional = 0;
 
       if (doDia.length === 0) {
         pdfLinhasEl.innerHTML = `<tr><td colspan="3">Nenhum atendimento nessa data.</td></tr>`;
@@ -1645,16 +1925,15 @@
         pdfLinhasEl.innerHTML = doDia.map(item => {
           const infoFiltro = valorDoItemNoFiltro(item, filtroServicoAtivo);
           total += infoFiltro.valor;
+          parteSalao += infoFiltro.salao;
+          liquidoProfissional += infoFiltro.prof;
 
           const servicosArr = obterServicosItem(item);
           const servicosTexto = servicosArr.join(", ") || item.servico || "";
           const obsTexto = String(item.observacao || "").trim();
           const det = obterDetalheValido(item);
           const detalheTexto = det
-            ? servicosArr
-                .filter(s => det[s])
-                .map(s => `${s} ${formatarMoeda(det[s])}`)
-                .join(" · ")
+            ? servicosArr.filter(s => det[s]).map(s => `${s} ${formatarMoeda(det[s])}`).join(" · ")
             : "";
 
           return `
@@ -1671,9 +1950,6 @@
         }).join("");
       }
 
-      const parteSalao = total * PERC_EMPRESA;
-      const liquidoProfissional = total * PERC_PROFISSIONAL;
-
       pdfTotalValorEl.textContent = formatarMoeda(total);
       pdfSalaoValorEl.textContent = formatarMoeda(parteSalao);
       pdfLiquidoValorEl.textContent = formatarMoeda(liquidoProfissional);
@@ -1684,11 +1960,22 @@
       pdfPeriodoBrutoEl.textContent = formatarMoeda(dadosPeriodo.bruto);
       pdfPeriodoQtdEl.textContent = `${dadosPeriodo.quantidade} ${dadosPeriodo.quantidade === 1 ? "atendimento" : "atendimentos"}`;
       pdfPeriodoLiquidoEl.textContent = formatarMoeda(dadosPeriodo.liquido);
-      pdfPeriodoSalaoEl.textContent = `Salão (30%): ${formatarMoeda(dadosPeriodo.salao)}`;
+      pdfPeriodoSalaoEl.textContent = `Salão: ${formatarMoeda(dadosPeriodo.salao)}`;
       pdfPeriodoMediaDiaEl.textContent = formatarMoeda(dadosPeriodo.mediaDia);
       pdfPeriodoDiasAtivosEl.textContent = `${dadosPeriodo.diasAtivos} ${dadosPeriodo.diasAtivos === 1 ? "dia com movimento" : "dias com movimento"}`;
 
-      window.print();
+      textoResumoAtualPDF = montarResumoTexto(dataISO, doDia, dadosPeriodo, total, parteSalao, liquidoProfissional);
+
+      const isIOSStandalone = window.navigator.standalone === true || window.matchMedia("(display-mode: standalone)").matches;
+      if (!isIOSStandalone && !/iPhone|iPad|iPod/i.test(navigator.userAgent)) {
+        try {
+          window.print();
+          return;
+        } catch {}
+      }
+
+      conteudoModalPDFEl.innerHTML = document.getElementById("relatorio-pdf").innerHTML;
+      modalPDFEl.classList.add("open");
     }
 
     btnTogglePeriodoEl.addEventListener("click", () => {
@@ -1938,6 +2225,35 @@
     btnCancelarEdicaoEl.addEventListener("click", fecharEdicao);
     modalEditarEl.addEventListener("click", (e) => {
       if (e.target === modalEditarEl) fecharEdicao();
+    });
+
+    btnFecharModalPDFEl.addEventListener("click", fecharModalPDF);
+    btnFecharPDFRodapeEl.addEventListener("click", fecharModalPDF);
+    modalPDFEl.addEventListener("click", (e) => {
+      if (e.target === modalPDFEl) fecharModalPDF();
+    });
+
+    btnImprimirModalPDFEl.addEventListener("click", () => {
+      try {
+        window.print();
+      } catch {
+        alert("Use 'Copiar resumo' para enviar ou cole no Safari para imprimir.");
+      }
+    });
+
+    btnCopiarResumoPDFEl.addEventListener("click", async () => {
+      try {
+        await navigator.clipboard.writeText(textoResumoAtualPDF);
+        alert("Resumo copiado!");
+      } catch {
+        const ta = document.createElement("textarea");
+        ta.value = textoResumoAtualPDF;
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand("copy");
+        document.body.removeChild(ta);
+        alert("Resumo copiado!");
+      }
     });
 
     btnExportarEl.addEventListener("click", exportarBackup);
