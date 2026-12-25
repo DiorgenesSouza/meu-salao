@@ -173,6 +173,31 @@
       font-weight: 600;
     }
 
+    .filter-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 12px;
+    }
+
+    .filter-chip {
+      padding: 6px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: #fdf8fa;
+      color: var(--muted);
+      font-size: 0.82rem;
+      cursor: pointer;
+      transition: 0.15s;
+    }
+
+    .filter-chip.active {
+      background: var(--primary-dark);
+      color: #fff;
+      border-color: var(--primary-dark);
+      font-weight: 600;
+    }
+
     .btn-primary {
       width: 100%;
       padding: 13px;
@@ -565,6 +590,15 @@
         <h2>Clientes do dia</h2>
         <span class="count-badge" id="qtdAtendimentos">0</span>
       </div>
+      <div class="filter-chips" id="filtroServicosChips" aria-label="Filtrar por serviço">
+        <button type="button" class="filter-chip active" data-filtro="Todos">Todos</button>
+        <button type="button" class="filter-chip" data-filtro="Pé">Pé</button>
+        <button type="button" class="filter-chip" data-filtro="Mão">Mão</button>
+        <button type="button" class="filter-chip" data-filtro="Escovinha">Escovinha</button>
+        <button type="button" class="filter-chip" data-filtro="Progressiva">Progressiva</button>
+        <button type="button" class="filter-chip" data-filtro="Corte de cabelo">Corte de cabelo</button>
+        <button type="button" class="filter-chip" data-filtro="Outros">Outros</button>
+      </div>
       <div id="lista"></div>
     </div>
 
@@ -674,6 +708,7 @@
     const valorSalaoEl = document.getElementById("valorSalao");
     const qtdEl = document.getElementById("qtdAtendimentos");
     const chips = document.querySelectorAll("#servicosChips .chip");
+    const filtroChips = document.querySelectorAll("#filtroServicosChips .filter-chip");
 
     const modalEditarEl = document.getElementById("modalEditar");
     const editClienteEl = document.getElementById("editCliente");
@@ -691,6 +726,7 @@
     const inputImportarEl = document.getElementById("inputImportar");
 
     let servicosSelecionados = ["Pé"];
+    let filtroServicoAtivo = "Todos";
     let editServicosSelecionados = [];
     let idEmEdicao = null;
 
@@ -758,9 +794,24 @@
       return carregarAtendimentos().filter(item => item.data === dataISO);
     }
 
+    function itemContemServico(item, servicoAlvo) {
+      if (servicoAlvo === "Todos") return true;
+      const listaServicos = Array.isArray(item.servicos)
+        ? item.servicos
+        : String(item.servico || "")
+            .split(",")
+            .map(s => s.trim())
+            .filter(Boolean);
+      return listaServicos.includes(servicoAlvo);
+    }
+
+    function obterAtendimentosFiltrados(dataISO) {
+      return obterAtendimentosDaData(dataISO).filter(item => itemContemServico(item, filtroServicoAtivo));
+    }
+
     function renderizar() {
       const dataSelecionada = dataFiltroEl.value;
-      const doDia = obterAtendimentosDaData(dataSelecionada);
+      const doDia = obterAtendimentosFiltrados(dataSelecionada);
 
       const total = doDia.reduce((acc, item) => acc + (Number(item.valor) || 0), 0);
       const parteSalao = total * PERC_EMPRESA;
@@ -772,7 +823,9 @@
       qtdEl.textContent = `${doDia.length} ${doDia.length === 1 ? "atendimento" : "atendimentos"}`;
 
       if (doDia.length === 0) {
-        listaEl.innerHTML = `<div class="empty">Nenhum atendimento nessa data.</div>`;
+        listaEl.innerHTML = filtroServicoAtivo === "Todos"
+          ? `<div class="empty">Nenhum atendimento nessa data.</div>`
+          : `<div class="empty">Nenhum atendimento com "${escaparHTML(filtroServicoAtivo)}" nessa data.</div>`;
         return;
       }
 
@@ -875,7 +928,7 @@
 
     function exportarPDF() {
       const dataISO = dataFiltroEl.value || hojeISO();
-      const doDia = obterAtendimentosDaData(dataISO);
+      const doDia = obterAtendimentosFiltrados(dataISO);
 
       const pdfDataEl = document.getElementById("pdfData");
       const pdfLinhasEl = document.getElementById("pdfLinhas");
@@ -883,7 +936,9 @@
       const pdfSalaoValorEl = document.getElementById("pdfSalaoValor");
       const pdfLiquidoValorEl = document.getElementById("pdfLiquidoValor");
 
-      pdfDataEl.textContent = `Data: ${formatarDataBR(dataISO)}`;
+      pdfDataEl.textContent = filtroServicoAtivo === "Todos"
+        ? `Data: ${formatarDataBR(dataISO)}`
+        : `Data: ${formatarDataBR(dataISO)} · Filtro: ${filtroServicoAtivo}`;
 
       let total = 0;
 
@@ -919,6 +974,14 @@
       pdfLiquidoValorEl.textContent = formatarMoeda(liquidoProfissional);
       window.print();
     }
+
+    filtroChips.forEach(chip => {
+      chip.addEventListener("click", () => {
+        filtroServicoAtivo = chip.dataset.filtro;
+        filtroChips.forEach(c => c.classList.toggle("active", c === chip));
+        renderizar();
+      });
+    });
 
     chips.forEach(chip => {
       chip.addEventListener("click", () => {
