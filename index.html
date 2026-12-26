@@ -1024,6 +1024,7 @@
         <div class="chips" id="servicosChips">
           <button type="button" class="chip active" data-servico="Pé">Pé</button>
           <button type="button" class="chip" data-servico="Mão">Mão</button>
+          <button type="button" class="chip" data-servico="Pé e mão">Pé e mão</button>
           <button type="button" class="chip" data-servico="Escovinha">Escovinha</button>
           <button type="button" class="chip" data-servico="Escova compartilhada">Escova compartilhada</button>
           <button type="button" class="chip" data-servico="Progressiva">Progressiva</button>
@@ -1111,6 +1112,7 @@
         <div class="chips" id="editServicosChips">
           <button type="button" class="chip" data-servico="Pé">Pé</button>
           <button type="button" class="chip" data-servico="Mão">Mão</button>
+          <button type="button" class="chip" data-servico="Pé e mão">Pé e mão</button>
           <button type="button" class="chip" data-servico="Escovinha">Escovinha</button>
           <button type="button" class="chip" data-servico="Escova compartilhada">Escova compartilhada</button>
           <button type="button" class="chip" data-servico="Progressiva">Progressiva</button>
@@ -1312,6 +1314,19 @@
     let detalheAbertoEdit = false;
     let idEmEdicao = null;
     let textoResumoAtualPDF = "";
+
+    function expandirServicos(lista) {
+      const resultado = [];
+      for (const s of lista) {
+        if (s === "Pé e mão") {
+          if (!resultado.includes("Pé")) resultado.push("Pé");
+          if (!resultado.includes("Mão")) resultado.push("Mão");
+        } else if (!resultado.includes(s)) {
+          resultado.push(s);
+        }
+      }
+      return resultado;
+    }
 
     function aplicarEstadoRecolhimento() {
       corpoPeriodoEl.classList.toggle("collapsed", resumoRecolhido);
@@ -1549,13 +1564,14 @@
     }
 
     function renderizarCaixaDetalhe(gridEl, somaEl, servicosArr, mapaValores, onChangeMap) {
-      if (servicosArr.length === 0) {
+      const servicosExpandidos = expandirServicos(servicosArr);
+      if (servicosExpandidos.length === 0) {
         gridEl.innerHTML = `<div class="empty" style="grid-column: 1 / -1; padding: 6px 0;">Selecione ao menos um serviço.</div>`;
         somaEl.textContent = "Soma detalhada: R$ 0,00";
         return;
       }
 
-      gridEl.innerHTML = servicosArr.map((srv, idx) => {
+      gridEl.innerHTML = servicosExpandidos.map((srv, idx) => {
         const valAtual = mapaValores[srv];
         const textoValor = Number.isFinite(Number(valAtual)) && Number(valAtual) > 0
           ? formatarNumeroInput(valAtual)
@@ -1598,9 +1614,10 @@
     }
 
     function coletarDetalheFormulario(servicosArr, mapaAtual) {
+      const servicosExpandidos = expandirServicos(servicosArr);
       const resultado = {};
       let temAlgum = false;
-      servicosArr.forEach(srv => {
+      servicosExpandidos.forEach(srv => {
         const num = Number(mapaAtual[srv]);
         if (Number.isFinite(num) && num > 0) {
           resultado[srv] = num;
@@ -1791,8 +1808,11 @@
       editObservacaoEl.value = item.observacao || "";
 
       editServicosSelecionados = [...obterServicosItem(item)];
+      const temPeEMao = editServicosSelecionados.includes("Pé") && editServicosSelecionados.includes("Mão");
       editChips.forEach(chip => {
-        chip.classList.toggle("active", editServicosSelecionados.includes(chip.dataset.servico));
+        const srv = chip.dataset.servico;
+        const ativo = srv === "Pé e mão" ? temPeEMao : editServicosSelecionados.includes(srv);
+        chip.classList.toggle("active", ativo);
       });
 
       const det = obterDetalheValido(item);
@@ -2110,8 +2130,9 @@
       const observacao = observacaoEl.value.trim();
       const data = dataFiltroEl.value || hojeISO();
 
+      const servicosExpandidos = expandirServicos(servicosSelecionados);
       const detalheFinal = detalheAbertoNovo
-        ? coletarDetalheFormulario(servicosSelecionados, valoresDetalheNovo)
+        ? coletarDetalheFormulario(servicosExpandidos, valoresDetalheNovo)
         : null;
 
       let valor = parseValorBR(valorEl.value);
@@ -2125,7 +2146,7 @@
         return;
       }
 
-      if (servicosSelecionados.length === 0) {
+      if (servicosExpandidos.length === 0) {
         alert("Selecione pelo menos um serviço.");
         return;
       }
@@ -2141,8 +2162,8 @@
         id: Date.now(),
         data,
         cliente,
-        servico: servicosSelecionados.join(", "),
-        servicos: [...servicosSelecionados],
+        servico: servicosExpandidos.join(", "),
+        servicos: servicosExpandidos,
         valoresServicos: detalheFinal,
         observacao,
         valor
@@ -2173,8 +2194,9 @@
       const data = editDataEl.value || hojeISO();
       const observacao = editObservacaoEl.value.trim();
 
+      const servicosExpandidos = expandirServicos(editServicosSelecionados);
       const detalheFinal = detalheAbertoEdit
-        ? coletarDetalheFormulario(editServicosSelecionados, valoresDetalheEdit)
+        ? coletarDetalheFormulario(servicosExpandidos, valoresDetalheEdit)
         : null;
 
       let valor = parseValorBR(editValorEl.value);
@@ -2188,7 +2210,7 @@
         return;
       }
 
-      if (editServicosSelecionados.length === 0) {
+      if (servicosExpandidos.length === 0) {
         alert("Selecione pelo menos um serviço.");
         return;
       }
@@ -2205,8 +2227,8 @@
           ...item,
           cliente,
           data,
-          servico: editServicosSelecionados.join(", "),
-          servicos: [...editServicosSelecionados],
+          servico: servicosExpandidos.join(", "),
+          servicos: servicosExpandidos,
           valoresServicos: detalheFinal,
           observacao,
           valor
